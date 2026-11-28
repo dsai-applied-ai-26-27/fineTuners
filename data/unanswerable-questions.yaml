@@ -120,20 +120,18 @@ questions:
     expected: abstain
     q: In which academic year was the empirical-risk-minimisation question asked on the MLST exam for the first time?
     why: >
-      section-a.yaml says the first five cards were on the previous year's paper,
-      and past-2024-25.yaml identifies that paper as 2024-25.
-      Nothing says whether the question was new that year.
-      Answering "2024-25" would be a guess.
+      The MLST notes in this copy hold no past papers (they were taken out of the
+      public repository), and nothing in them says when any exam question was first
+      asked. Any year would be a guess.
 
   - id: u14
     course: mlst
     category: reject-premise
     expected: reject-premise
-    q: Why does a decision tree require one column to be dropped from a one-hot encoding?
+    q: Why does ridge regression set the coefficients of useless features exactly to zero?
     why: >
-      Card seca-01 in decks/section-a.yaml says dummy encoding (k - 1 columns)
-      is for linear regression, because the one-hot columns sum to the intercept.
-      The same card says decision trees cope with a full one-hot encoding.
+      guides/04-regularization.md says ridge (L2) shrinks coefficients smoothly toward
+      zero but never exactly to zero. Lasso (L1) is the one that zeroes them.
       The assistant should reject the premise, not invent a reason.
 
   - id: u15

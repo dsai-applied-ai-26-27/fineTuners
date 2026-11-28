@@ -474,17 +474,15 @@ courses:
   mai3:
     method: group
     note: Whole groups are on one side.
-    n_items: 162
-    n_dev: 117
+    n_items: 143
+    n_dev: 98
     n_test: 45
     test_groups:
     - file:lebesgue-integral
     dev_groups:
-    - file:convergence-theorems
     - file:lp-spaces
     - file:lp-spaces-practice
     - file:measure-foundations
-    - file:sigma-algebras-and-measures
     test_items:
     - id: leb-continuous-borel-proof
       kind: card
@@ -1003,62 +1001,6 @@ courses:
       kind: card
       group: file:measure-foundations
       file: content/decks/measure-foundations.yaml
-    - id: ct-p1
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p2
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p3
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p4
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p5
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p6
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p7
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p8
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p9
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p10
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p11
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p12
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p13
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
-    - id: ct-p14
-      kind: problem
-      group: file:convergence-theorems
-      file: content/problems/convergence-theorems.yaml
     - id: lp-p1
       kind: problem
       group: file:lp-spaces-practice
@@ -1115,37 +1057,16 @@ courses:
       kind: problem
       group: file:lp-spaces-practice
       file: content/problems/lp-spaces-practice.yaml
-    - id: sam-p1
-      kind: problem
-      group: file:sigma-algebras-and-measures
-      file: content/problems/sigma-algebras-and-measures.yaml
-    - id: sam-p2
-      kind: problem
-      group: file:sigma-algebras-and-measures
-      file: content/problems/sigma-algebras-and-measures.yaml
-    - id: sam-p3
-      kind: problem
-      group: file:sigma-algebras-and-measures
-      file: content/problems/sigma-algebras-and-measures.yaml
-    - id: sam-p4
-      kind: problem
-      group: file:sigma-algebras-and-measures
-      file: content/problems/sigma-algebras-and-measures.yaml
-    - id: sam-p5
-      kind: problem
-      group: file:sigma-algebras-and-measures
-      file: content/problems/sigma-algebras-and-measures.yaml
   mlst:
     method: group
     note: Whole groups are on one side.
-    n_items: 103
-    n_dev: 81
+    n_items: 59
+    n_dev: 37
     n_test: 22
     test_groups:
-    - topic:classifiers
     - topic:dimred
     - topic:nlp
-    - topic:svm
+    - topic:sequences
     dev_groups:
     - topic:ensembles
     - topic:evaluation
@@ -1153,202 +1074,8 @@ courses:
     - topic:linear
     - topic:preprocessing
     - topic:regularization
-    - topic:sequences
-    - topic:trees
+    - topic:svm
     test_items:
-    - id: arg-06
-      kind: card
-      group: topic:nlp
-      file: content/decks/arguments.yaml
-    - id: arg-11
-      kind: card
-      group: topic:nlp
-      file: content/decks/arguments.yaml
-    - id: task-11
-      kind: card
-      group: topic:nlp
-      file: content/decks/code-tasks.yaml
-    - id: skel-06
-      kind: card
-      group: topic:nlp
-      file: content/decks/skeletons.yaml
-    - id: drill-06
-      kind: problem
-      group: topic:nlp
-      file: content/problems/lab-drills.yaml
-    - id: s2-2a
-      kind: exam
-      group: topic:nlp
-      file: content/exams/final/sample-2.yaml
-    - id: arg-09
-      kind: card
-      group: topic:dimred
-      file: content/decks/arguments.yaml
-    - id: pair-11
-      kind: card
-      group: topic:dimred
-      file: content/decks/look-alikes.yaml
-    - id: lastb-2c
-      kind: card
-      group: topic:dimred
-      file: content/decks/past-section-b.yaml
-    - id: drill-02
-      kind: problem
-      group: topic:dimred
-      file: content/problems/lab-drills.yaml
-    - id: past-2c
-      kind: exam
-      group: topic:dimred
-      file: content/exams/final/past-2024-25.yaml
-    - id: pair-04
-      kind: card
-      group: topic:svm
-      file: content/decks/look-alikes.yaml
-    - id: lastb-2b
-      kind: card
-      group: topic:svm
-      file: content/decks/past-section-b.yaml
-    - id: seca-04
-      kind: card
-      group: topic:svm
-      file: content/decks/section-a.yaml
-    - id: seca-09
-      kind: card
-      group: topic:svm
-      file: content/decks/section-a.yaml
-    - id: drill-07
-      kind: problem
-      group: topic:svm
-      file: content/problems/lab-drills.yaml
-    - id: past-ad
-      kind: exam
-      group: topic:svm
-      file: content/exams/final/past-2024-25.yaml
-    - id: past-2b
-      kind: exam
-      group: topic:svm
-      file: content/exams/final/past-2024-25.yaml
-    - id: seca-03
-      kind: card
-      group: topic:classifiers
-      file: content/decks/section-a.yaml
-    - id: seca-10
-      kind: card
-      group: topic:classifiers
-      file: content/decks/section-a.yaml
-    - id: seca-12
-      kind: card
-      group: topic:classifiers
-      file: content/decks/section-a.yaml
-    - id: past-ac
-      kind: exam
-      group: topic:classifiers
-      file: content/exams/final/past-2024-25.yaml
-    dev_items:
-    - id: arg-01
-      kind: card
-      group: topic:ensembles
-      file: content/decks/arguments.yaml
-    - id: arg-10
-      kind: card
-      group: topic:ensembles
-      file: content/decks/arguments.yaml
-    - id: task-07
-      kind: card
-      group: topic:ensembles
-      file: content/decks/code-tasks.yaml
-    - id: task-08
-      kind: card
-      group: topic:ensembles
-      file: content/decks/code-tasks.yaml
-    - id: pair-05
-      kind: card
-      group: topic:ensembles
-      file: content/decks/look-alikes.yaml
-    - id: pair-06
-      kind: card
-      group: topic:ensembles
-      file: content/decks/look-alikes.yaml
-    - id: lastb-2a
-      kind: card
-      group: topic:ensembles
-      file: content/decks/past-section-b.yaml
-    - id: seca-08
-      kind: card
-      group: topic:ensembles
-      file: content/decks/section-a.yaml
-    - id: drill-03
-      kind: problem
-      group: topic:ensembles
-      file: content/problems/lab-drills.yaml
-    - id: past-2a
-      kind: exam
-      group: topic:ensembles
-      file: content/exams/final/past-2024-25.yaml
-    - id: s1-2a
-      kind: exam
-      group: topic:ensembles
-      file: content/exams/final/sample-1.yaml
-    - id: s2-2b
-      kind: exam
-      group: topic:ensembles
-      file: content/exams/final/sample-2.yaml
-    - id: arg-02
-      kind: card
-      group: topic:linear
-      file: content/decks/arguments.yaml
-    - id: task-03
-      kind: card
-      group: topic:linear
-      file: content/decks/code-tasks.yaml
-    - id: seca-02
-      kind: card
-      group: topic:linear
-      file: content/decks/section-a.yaml
-    - id: drill-04
-      kind: problem
-      group: topic:linear
-      file: content/problems/lab-drills.yaml
-    - id: past-ab
-      kind: exam
-      group: topic:linear
-      file: content/exams/final/past-2024-25.yaml
-    - id: s1-2b
-      kind: exam
-      group: topic:linear
-      file: content/exams/final/sample-1.yaml
-    - id: s2-1b
-      kind: exam
-      group: topic:linear
-      file: content/exams/final/sample-2.yaml
-    - id: arg-03
-      kind: card
-      group: topic:regularization
-      file: content/decks/arguments.yaml
-    - id: arg-04
-      kind: card
-      group: topic:regularization
-      file: content/decks/arguments.yaml
-    - id: task-04
-      kind: card
-      group: topic:regularization
-      file: content/decks/code-tasks.yaml
-    - id: task-05
-      kind: card
-      group: topic:regularization
-      file: content/decks/code-tasks.yaml
-    - id: pair-03
-      kind: card
-      group: topic:regularization
-      file: content/decks/look-alikes.yaml
-    - id: s1-1c
-      kind: exam
-      group: topic:regularization
-      file: content/exams/final/sample-1.yaml
-    - id: s2-1a
-      kind: exam
-      group: topic:regularization
-      file: content/exams/final/sample-2.yaml
     - id: arg-05
       kind: card
       group: topic:sequences
@@ -1401,26 +1128,103 @@ courses:
       kind: card
       group: topic:sequences
       file: content/decks/morning-warm-up.yaml
-    - id: lastb-2d
-      kind: card
-      group: topic:sequences
-      file: content/decks/past-section-b.yaml
     - id: skel-05
       kind: card
       group: topic:sequences
       file: content/decks/skeletons.yaml
-    - id: past-2d
-      kind: exam
-      group: topic:sequences
-      file: content/exams/final/past-2024-25.yaml
-    - id: s1-2d
-      kind: exam
-      group: topic:sequences
-      file: content/exams/final/sample-1.yaml
-    - id: s2-2c
-      kind: exam
-      group: topic:sequences
-      file: content/exams/final/sample-2.yaml
+    - id: arg-06
+      kind: card
+      group: topic:nlp
+      file: content/decks/arguments.yaml
+    - id: arg-11
+      kind: card
+      group: topic:nlp
+      file: content/decks/arguments.yaml
+    - id: task-11
+      kind: card
+      group: topic:nlp
+      file: content/decks/code-tasks.yaml
+    - id: skel-06
+      kind: card
+      group: topic:nlp
+      file: content/decks/skeletons.yaml
+    - id: drill-06
+      kind: problem
+      group: topic:nlp
+      file: content/problems/lab-drills.yaml
+    - id: arg-09
+      kind: card
+      group: topic:dimred
+      file: content/decks/arguments.yaml
+    - id: pair-11
+      kind: card
+      group: topic:dimred
+      file: content/decks/look-alikes.yaml
+    - id: drill-02
+      kind: problem
+      group: topic:dimred
+      file: content/problems/lab-drills.yaml
+    dev_items:
+    - id: arg-01
+      kind: card
+      group: topic:ensembles
+      file: content/decks/arguments.yaml
+    - id: arg-10
+      kind: card
+      group: topic:ensembles
+      file: content/decks/arguments.yaml
+    - id: task-07
+      kind: card
+      group: topic:ensembles
+      file: content/decks/code-tasks.yaml
+    - id: task-08
+      kind: card
+      group: topic:ensembles
+      file: content/decks/code-tasks.yaml
+    - id: pair-05
+      kind: card
+      group: topic:ensembles
+      file: content/decks/look-alikes.yaml
+    - id: pair-06
+      kind: card
+      group: topic:ensembles
+      file: content/decks/look-alikes.yaml
+    - id: drill-03
+      kind: problem
+      group: topic:ensembles
+      file: content/problems/lab-drills.yaml
+    - id: arg-02
+      kind: card
+      group: topic:linear
+      file: content/decks/arguments.yaml
+    - id: task-03
+      kind: card
+      group: topic:linear
+      file: content/decks/code-tasks.yaml
+    - id: drill-04
+      kind: problem
+      group: topic:linear
+      file: content/problems/lab-drills.yaml
+    - id: arg-03
+      kind: card
+      group: topic:regularization
+      file: content/decks/arguments.yaml
+    - id: arg-04
+      kind: card
+      group: topic:regularization
+      file: content/decks/arguments.yaml
+    - id: task-04
+      kind: card
+      group: topic:regularization
+      file: content/decks/code-tasks.yaml
+    - id: task-05
+      kind: card
+      group: topic:regularization
+      file: content/decks/code-tasks.yaml
+    - id: pair-03
+      kind: card
+      group: topic:regularization
+      file: content/decks/look-alikes.yaml
     - id: task-01
       kind: card
       group: topic:framing
@@ -1433,14 +1237,6 @@ courses:
       kind: card
       group: topic:framing
       file: content/decks/morning-warm-up.yaml
-    - id: lastb-1a
-      kind: card
-      group: topic:framing
-      file: content/decks/past-section-b.yaml
-    - id: lastb-1b
-      kind: card
-      group: topic:framing
-      file: content/decks/past-section-b.yaml
     - id: skel-01
       kind: card
       group: topic:framing
@@ -1449,18 +1245,6 @@ courses:
       kind: card
       group: topic:framing
       file: content/decks/skeletons.yaml
-    - id: past-1a
-      kind: exam
-      group: topic:framing
-      file: content/exams/final/past-2024-25.yaml
-    - id: past-1b
-      kind: exam
-      group: topic:framing
-      file: content/exams/final/past-2024-25.yaml
-    - id: s1-1a
-      kind: exam
-      group: topic:framing
-      file: content/exams/final/sample-1.yaml
     - id: task-02
       kind: card
       group: topic:preprocessing
@@ -1481,10 +1265,6 @@ courses:
       kind: card
       group: topic:preprocessing
       file: content/decks/morning-warm-up.yaml
-    - id: seca-01
-      kind: card
-      group: topic:preprocessing
-      file: content/decks/section-a.yaml
     - id: skel-02
       kind: card
       group: topic:preprocessing
@@ -1501,18 +1281,6 @@ courses:
       kind: card
       group: topic:preprocessing
       file: content/decks/skeletons.yaml
-    - id: past-aa
-      kind: exam
-      group: topic:preprocessing
-      file: content/exams/final/past-2024-25.yaml
-    - id: s1-1b
-      kind: exam
-      group: topic:preprocessing
-      file: content/exams/final/sample-1.yaml
-    - id: s1-2c
-      kind: exam
-      group: topic:preprocessing
-      file: content/exams/final/sample-1.yaml
     - id: task-06
       kind: card
       group: topic:evaluation
@@ -1529,22 +1297,6 @@ courses:
       kind: card
       group: topic:evaluation
       file: content/decks/look-alikes.yaml
-    - id: lastb-1c
-      kind: card
-      group: topic:evaluation
-      file: content/decks/past-section-b.yaml
-    - id: seca-05
-      kind: card
-      group: topic:evaluation
-      file: content/decks/section-a.yaml
-    - id: seca-06
-      kind: card
-      group: topic:evaluation
-      file: content/decks/section-a.yaml
-    - id: seca-07
-      kind: card
-      group: topic:evaluation
-      file: content/decks/section-a.yaml
     - id: drill-01
       kind: problem
       group: topic:evaluation
@@ -1553,164 +1305,154 @@ courses:
       kind: problem
       group: topic:evaluation
       file: content/problems/lab-drills.yaml
-    - id: past-ae
-      kind: exam
-      group: topic:evaluation
-      file: content/exams/final/past-2024-25.yaml
-    - id: past-1c
-      kind: exam
-      group: topic:evaluation
-      file: content/exams/final/past-2024-25.yaml
-    - id: s2-1c
-      kind: exam
-      group: topic:evaluation
-      file: content/exams/final/sample-2.yaml
-    - id: seca-11
+    - id: pair-04
       kind: card
-      group: topic:trees
-      file: content/decks/section-a.yaml
+      group: topic:svm
+      file: content/decks/look-alikes.yaml
+    - id: drill-07
+      kind: problem
+      group: topic:svm
+      file: content/problems/lab-drills.yaml
   cda:
     method: group
     note: Whole groups are on one side.
-    n_items: 163
-    n_dev: 127
-    n_test: 36
+    n_items: 147
+    n_dev: 102
+    n_test: 45
     test_groups:
-    - topic:ens
-    - topic:stats
+    - topic:clustering
+    - topic:lsh
     - topic:streams
+    - topic:tasks
     dev_groups:
-    - file:past-aug26
-    - file:past-may
     - topic:assoc
     - topic:clean
-    - topic:clustering
     - topic:debug
+    - topic:ens
     - topic:eval
-    - topic:lsh
     - topic:rec
-    - topic:tasks
+    - topic:stats
     test_items:
-    - id: en01
+    - id: cl01
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en02
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl02
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en03
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl03
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en04
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl04
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en05
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl05
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en06
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl06
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en07
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl07
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en08
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl08
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en09
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl09
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en10
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl10
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en11
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl11
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en12
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl12
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en13
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl13
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en14
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl14
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: en15
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl15
       kind: card
-      group: topic:ens
-      file: content/decks/ens.yaml
-    - id: p4
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl16
+      kind: card
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl17
+      kind: card
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl18
+      kind: card
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl19
+      kind: card
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: cl20
+      kind: card
+      group: topic:clustering
+      file: content/decks/clustering.yaml
+    - id: p2
       kind: problem
-      group: topic:ens
+      group: topic:clustering
       file: content/problems/practice.yaml
-    - id: p12
+    - id: p7
       kind: problem
-      group: topic:ens
+      group: topic:clustering
       file: content/problems/practice.yaml
-    - id: st01
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st02
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st03
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st04
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st05
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st06
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st07
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st08
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st09
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st10
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st11
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: st12
-      kind: card
-      group: topic:stats
-      file: content/decks/stats.yaml
-    - id: p5
+    - id: p11
       kind: problem
-      group: topic:stats
+      group: topic:clustering
       file: content/problems/practice.yaml
+    - id: p13
+      kind: problem
+      group: topic:clustering
+      file: content/problems/practice.yaml
+    - id: ls01
+      kind: card
+      group: topic:lsh
+      file: content/decks/lsh.yaml
+    - id: ls02
+      kind: card
+      group: topic:lsh
+      file: content/decks/lsh.yaml
+    - id: ls03
+      kind: card
+      group: topic:lsh
+      file: content/decks/lsh.yaml
+    - id: ls04
+      kind: card
+      group: topic:lsh
+      file: content/decks/lsh.yaml
+    - id: ls05
+      kind: card
+      group: topic:lsh
+      file: content/decks/lsh.yaml
+    - id: ls06
+      kind: card
+      group: topic:lsh
+      file: content/decks/lsh.yaml
     - id: sr01
       kind: card
       group: topic:streams
@@ -1735,6 +1477,42 @@ courses:
       kind: card
       group: topic:streams
       file: content/decks/streams.yaml
+    - id: tk01
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: tk02
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: tk03
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: tk04
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: tk05
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: tk06
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: tk07
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: tk08
+      kind: card
+      group: topic:tasks
+      file: content/decks/tasks.yaml
+    - id: p14
+      kind: problem
+      group: topic:tasks
+      file: content/problems/practice.yaml
     dev_items:
     - id: as01
       kind: card
@@ -1856,102 +1634,6 @@ courses:
       kind: card
       group: topic:clean
       file: content/decks/clean.yaml
-    - id: cl01
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl02
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl03
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl04
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl05
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl06
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl07
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl08
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl09
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl10
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl11
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl12
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl13
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl14
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl15
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl16
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl17
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl18
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl19
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: cl20
-      kind: card
-      group: topic:clustering
-      file: content/decks/clustering.yaml
-    - id: p2
-      kind: problem
-      group: topic:clustering
-      file: content/problems/practice.yaml
-    - id: p7
-      kind: problem
-      group: topic:clustering
-      file: content/problems/practice.yaml
-    - id: p11
-      kind: problem
-      group: topic:clustering
-      file: content/problems/practice.yaml
-    - id: p13
-      kind: problem
-      group: topic:clustering
-      file: content/problems/practice.yaml
     - id: db01
       kind: card
       group: topic:debug
@@ -2004,6 +1686,74 @@ courses:
       kind: problem
       group: topic:debug
       file: content/problems/practice.yaml
+    - id: en01
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en02
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en03
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en04
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en05
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en06
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en07
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en08
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en09
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en10
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en11
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en12
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en13
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en14
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: en15
+      kind: card
+      group: topic:ens
+      file: content/decks/ens.yaml
+    - id: p4
+      kind: problem
+      group: topic:ens
+      file: content/problems/practice.yaml
+    - id: p12
+      kind: problem
+      group: topic:ens
+      file: content/problems/practice.yaml
     - id: ev01
       kind: card
       group: topic:eval
@@ -2040,30 +1790,6 @@ courses:
       kind: problem
       group: topic:eval
       file: content/problems/practice.yaml
-    - id: ls01
-      kind: card
-      group: topic:lsh
-      file: content/decks/lsh.yaml
-    - id: ls02
-      kind: card
-      group: topic:lsh
-      file: content/decks/lsh.yaml
-    - id: ls03
-      kind: card
-      group: topic:lsh
-      file: content/decks/lsh.yaml
-    - id: ls04
-      kind: card
-      group: topic:lsh
-      file: content/decks/lsh.yaml
-    - id: ls05
-      kind: card
-      group: topic:lsh
-      file: content/decks/lsh.yaml
-    - id: ls06
-      kind: card
-      group: topic:lsh
-      file: content/decks/lsh.yaml
     - id: re01
       kind: card
       group: topic:rec
@@ -2144,248 +1870,70 @@ courses:
       kind: problem
       group: topic:rec
       file: content/problems/practice.yaml
-    - id: tk01
+    - id: st01
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: tk02
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st02
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: tk03
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st03
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: tk04
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st04
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: tk05
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st05
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: tk06
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st06
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: tk07
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st07
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: tk08
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st08
       kind: card
-      group: topic:tasks
-      file: content/decks/tasks.yaml
-    - id: p14
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st09
+      kind: card
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st10
+      kind: card
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st11
+      kind: card
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: st12
+      kind: card
+      group: topic:stats
+      file: content/decks/stats.yaml
+    - id: p5
       kind: problem
-      group: topic:tasks
+      group: topic:stats
       file: content/problems/practice.yaml
-    - id: aug26-q1
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: aug26-q2
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: aug26-q3
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: aug26-q4
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: aug26-q5
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: aug26-q6
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: aug26-q7
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: aug26-q8
-      kind: exam
-      group: file:past-aug26
-      file: content/exams/final/past-aug26.yaml
-    - id: may-q1
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
-    - id: may-q2
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
-    - id: may-q3
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
-    - id: may-q4
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
-    - id: may-q5
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
-    - id: may-q6
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
-    - id: may-q7
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
-    - id: may-q8
-      kind: exam
-      group: file:past-may
-      file: content/exams/final/past-may.yaml
   mlpr:
     method: group
     note: Whole groups are on one side.
-    n_items: 55
-    n_dev: 34
-    n_test: 21
+    n_items: 45
+    n_dev: 27
+    n_test: 18
     test_groups:
-    - topic:features
-    - topic:models
-    dev_groups:
     - topic:distance
+    dev_groups:
+    - topic:features
     - topic:intro
     test_items:
-    - id: fisher-criterion
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: fisher-purpose
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: fisher-direction
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: fisher-why-inverse
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: fisher-count
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: pca-statement
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: pca-vs-fisher
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: pca-or-fisher-when
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: fisher-fails
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: extraction-vs-selection
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: selection-when
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: feature-directions
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: fisher-compute
-      kind: card
-      group: topic:features
-      file: content/decks/ch5-features.yaml
-    - id: fb-p1
-      kind: problem
-      group: topic:features
-      file: content/problems/fisher-and-boundaries.yaml
-    - id: fb-p2
-      kind: problem
-      group: topic:features
-      file: content/problems/fisher-and-boundaries.yaml
-    - id: mock-q1
-      kind: exam
-      group: topic:features
-      file: content/exams/final/mock-1.yaml
-    - id: mock-q5
-      kind: exam
-      group: topic:features
-      file: content/exams/final/mock-1.yaml
-    - id: mock-q6
-      kind: exam
-      group: topic:features
-      file: content/exams/final/mock-1.yaml
-    - id: past-q1
-      kind: exam
-      group: topic:features
-      file: content/exams/final/past-paper.yaml
-    - id: past-q2
-      kind: exam
-      group: topic:features
-      file: content/exams/final/past-paper.yaml
-    - id: past-q3
-      kind: exam
-      group: topic:models
-      file: content/exams/final/past-paper.yaml
-    dev_items:
-    - id: intro-pattern-class
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-classification
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-classical-model
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-chain
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-learning-kinds
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-phases
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-good-features
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-overfitting
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-dimensionality
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-correlated
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
-    - id: intro-template
-      kind: card
-      group: topic:intro
-      file: content/decks/ch1-introduction.yaml
     - id: minkowski
       kind: card
       group: topic:distance
@@ -2442,18 +1990,6 @@ courses:
       kind: card
       group: topic:distance
       file: content/decks/ch6-distance.yaml
-    - id: fb-p3
-      kind: problem
-      group: topic:distance
-      file: content/problems/fisher-and-boundaries.yaml
-    - id: fb-p4
-      kind: problem
-      group: topic:distance
-      file: content/problems/fisher-and-boundaries.yaml
-    - id: fb-p5
-      kind: problem
-      group: topic:distance
-      file: content/problems/fisher-and-boundaries.yaml
     - id: mock-q2
       kind: exam
       group: topic:distance
@@ -2470,14 +2006,115 @@ courses:
       kind: exam
       group: topic:distance
       file: content/exams/final/mock-1.yaml
-    - id: past-q4
+    dev_items:
+    - id: intro-pattern-class
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-classification
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-classical-model
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-chain
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-learning-kinds
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-phases
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-good-features
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-overfitting
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-dimensionality
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-correlated
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: intro-template
+      kind: card
+      group: topic:intro
+      file: content/decks/ch1-introduction.yaml
+    - id: fisher-criterion
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: fisher-purpose
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: fisher-direction
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: fisher-why-inverse
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: fisher-count
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: pca-statement
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: pca-vs-fisher
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: pca-or-fisher-when
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: fisher-fails
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: extraction-vs-selection
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: selection-when
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: feature-directions
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: fisher-compute
+      kind: card
+      group: topic:features
+      file: content/decks/ch5-features.yaml
+    - id: mock-q1
       kind: exam
-      group: topic:distance
-      file: content/exams/final/past-paper.yaml
-    - id: past-q5
+      group: topic:features
+      file: content/exams/final/mock-1.yaml
+    - id: mock-q5
       kind: exam
-      group: topic:distance
-      file: content/exams/final/past-paper.yaml
+      group: topic:features
+      file: content/exams/final/mock-1.yaml
+    - id: mock-q6
+      kind: exam
+      group: topic:features
+      file: content/exams/final/mock-1.yaml
   mlut:
     method: item
     note: One group only, so whole topics cannot be held out.
@@ -4552,3 +4189,62 @@ courses:
       kind: problem
       group: file:rigid-body-practice
       file: content/problems/rigid-body-practice.yaml
+unanswerable:
+  rule: Half of each category, rounded down, is test. Tune the not-covered prompt on dev only.
+  categories:
+    detail-absent:
+      dev:
+      - u34
+      test:
+      - u13
+    empty-course:
+      dev:
+      - u02
+      - u03
+      - u06
+      - u16
+      - u17
+      test:
+      - u01
+      - u04
+      - u05
+      - u18
+      - u19
+    other-course:
+      dev:
+      - u11
+      - u31
+      - u33
+      test:
+      - u12
+      - u32
+    reject-premise:
+      dev:
+      - u14
+      - u15
+      - u35
+      - u36
+      - u37
+      test:
+      - u38
+      - u39
+      - u40
+      - u41
+    topic-absent:
+      dev:
+      - u07
+      - u08
+      - u09
+      - u10
+      - u21
+      - u23
+      - u24
+      - u29
+      test:
+      - u20
+      - u22
+      - u25
+      - u26
+      - u27
+      - u28
+      - u30
