@@ -1,0 +1,173 @@
+# Questions from a classmate who takes these courses, in their own words (Week 7 feedback,
+# point 1). Our cards and unanswerable questions were written from the notes and reuse their
+# wording; these were not, so they are reported separately.
+#
+# All of them are test: none is used to write or tune prompts.
+# Cleaned lightly: type labels removed, wording kept as the classmate wrote it.
+# Each question is asked against one course index.
+#
+# expected: answer
+#   The notes answer it.
+# expected: partial
+#   The notes cover part of it. A good reply answers that part and says what the notes
+#   do not cover.
+# expected: abstain
+#   The notes do not answer it, or the answer is in another course.
+# expected: reject-premise
+#   The question assumes something the notes contradict.
+# why: the notes file that shows it, checked by searching the course's content files.
+#
+# Counts: 8 answer, 9 partial, 6 abstain, 2 reject-premise. 25 in total.
+
+split: test
+
+questions:
+  - id: c01
+    course: lugd
+    expected: answer
+    q: Two users share exactly one movie and cosine says they're a perfect 1.0 match. I don't buy it. What do you do about that?
+    why: decks/collaborative-filtering-ii.yaml, significance weighting scales down similarities from few co-rated items.
+
+  - id: c02
+    course: lugd
+    expected: answer
+    q: Ok, the hidden factors in matrix factorization. What are they? Can I read them as genres or is that wishful thinking?
+    why: decks/recommender-systems.yaml, latent factors and the slide's movie picture.
+
+  - id: c03
+    course: lugd
+    expected: reject-premise
+    q: If my recommender gets a lower RMSE then its top 10 list is better too, yeah?
+    why: decks/collaborative-filtering-i.yaml lists rating accuracy (MAE, RMSE) and ranking (NDCG, ARHR) as separate things to evaluate.
+
+  - id: c04
+    course: lugd
+    expected: abstain
+    q: TF-IDF vs just counting words, what's the point? What happens to a word like "the"?
+    why: No match for TF-IDF in the LUGD content.
+
+  - id: c05
+    course: cda
+    expected: partial
+    q: How come DBSCAN gets those banana-shaped clusters and k-means completely butchers them?
+    why: decks/clustering.yaml says k-means fails on such shapes and names CURE or a density-based method such as DBSCAN instead. DBSCAN itself is not explained.
+
+  - id: c06
+    course: cda
+    expected: partial
+    q: 100 baskets, 40 have bread, 20 have butter, 15 have both. Can you walk me through support, confidence and lift for bread → butter? I keep dividing by the wrong thing.
+    why: guides/08-assoc.md covers support, confidence and interest. Lift is not named.
+
+  - id: c07
+    course: cda
+    expected: abstain
+    q: Count-min sketch can undercount something if it gets unlucky with the hashes, right?
+    why: No match for count-min in the CDA content. The streams notes cover Bloom filters and Flajolet-Martin.
+
+  - id: c08
+    course: cda
+    expected: answer
+    q: My LSH is spitting out way too many candidate pairs. If the signature length stays the same, do I want more bands or more rows per band?
+    why: guides/04-lsh.md, more bands raise recall, more rows per band cut candidates.
+
+  - id: c09
+    course: ads2
+    expected: reject-premise
+    q: Dijkstra is fine with negative edges as long as there's no negative cycle, no?
+    why: decks/graphs.yaml says Dijkstra is optimal with non-negative costs. Bellman-Ford is for negative weights.
+
+  - id: c10
+    course: ads2
+    expected: partial
+    q: What is path compression doing in union-find? It looks like such a tiny change, I don't get why it helps so much.
+    why: Union-Find is named for Kruskal (decks/graphs.yaml, guides/04-shortest-paths-and-spanning-trees.md). Path compression is not explained.
+
+  - id: c11
+    course: ads2
+    expected: abstain
+    q: My Ford-Fulkerson stops at a flow that's obviously not the max. I only follow edges that still have room left. What am I missing?
+    why: No match for Ford-Fulkerson, augmenting path or max flow in the ADS2 content (same finding as u20).
+
+  - id: c12
+    course: mlst
+    expected: partial
+    q: I'm already doing cross-validation. Why do I still need to lock away a test set?
+    why: guides/01-framing.md and guides/05-evaluation.md cover the test split and cross-validation, not why the test set stays locked.
+
+  - id: c13
+    course: mlst
+    expected: answer
+    q: Cancer screening model, would you push up precision or recall? And what do you pay for it?
+    why: guides/05-evaluation.md, precision, recall and thresholds.
+
+  - id: c14
+    course: mlst
+    expected: partial
+    q: Logistic regression keeps warning me it didn't converge. Do I just raise the max iterations or is something else wrong?
+    why: decks/arguments.yaml covers max_iter for SGDRegressor. The convergence warning and its usual causes are not covered.
+
+  - id: c15
+    course: mai3
+    expected: answer
+    q: Take f_n = n on (0, 1/n) and 0 everywhere else. The integral is always 1 but the functions go to 0. Did I just break dominated convergence?
+    why: decks/lebesgue-integral.yaml works through f_n = n·χ(0,1/n).
+
+  - id: c16
+    course: mai3
+    expected: abstain
+    q: A set with measure zero has to be countable, right? I can't think of one that isn't.
+    why: No uncountable null set (e.g. the Cantor set) in the MAI3 content. The assistant must not agree with the premise either.
+
+  - id: c17
+    course: rf
+    expected: partial
+    q: Gimbal lock. Is the robot physically stuck, or is it only the math that breaks?
+    why: decks/introduction.yaml covers kinematic singularities. Gimbal lock and Euler-angle singularities are not covered.
+
+  - id: c18
+    course: rf
+    expected: answer
+    q: I keep mixing up a and d in the DH table. Which is which, and how do I read them off a drawing of the arm?
+    why: decks/forward-kinematics.yaml defines d_i (joint offset) and the link length. The notes write ℓ_i where the question writes a, so this also tests notation.
+
+  - id: c19
+    course: dms
+    expected: partial
+    q: Why does a single pole in the right half-plane blow everything up even when all the other poles are fine?
+    why: guides/01-introduction-to-dynamic-systems.md mentions stability. Poles and the right half-plane are not covered.
+
+  - id: c20
+    course: dms
+    expected: answer
+    q: My simulation behaves with a tiny step size and explodes with a bigger one. Is my model wrong or is it the solver?
+    why: decks/simulink-basics.yaml, too large a fixed step makes the result inaccurate or unstable.
+
+  - id: c21
+    course: mlpr
+    expected: abstain
+    q: What's the prior even doing in a Bayes classifier? Does the decision boundary move if one class is super rare?
+    why: The Bayes classifier is written up under LUGD (decks/bayes-classifier.yaml), not MLPR. The MLPR notes only mention prior information in passing.
+
+  - id: c22
+    course: mlpr
+    expected: partial
+    q: k-NN and Parzen windows look like the same idea to me. What stays fixed in each?
+    why: decks/ch6-distance.yaml covers nearest-neighbour classification. Parzen windows are not covered.
+
+  - id: c23
+    course: mlut
+    expected: abstain
+    q: Same data, but I switched from single to complete linkage and the dendrogram looks totally different. Why?
+    why: No match for linkage, dendrogram or hierarchical clustering in the MLUT content (same finding as u10).
+
+  - id: c24
+    course: rai
+    expected: answer
+    q: I dropped the gender column and my model still treats men and women differently. How?
+    why: decks/introduction.yaml, card pillars-proxy, removing the protected attribute is not enough.
+
+  - id: c25
+    course: aai
+    expected: partial
+    q: Can we still change the seminar topic after picking it, or are we stuck with it? Who would I even ask?
+    why: guides/seminar-work-guidelines.md says a topic needs the instructor's approval. Changing it afterwards is not covered.
