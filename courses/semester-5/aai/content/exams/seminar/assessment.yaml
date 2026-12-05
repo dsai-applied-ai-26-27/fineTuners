@@ -52,7 +52,7 @@ plan:
           text: |-
             Bring one realistic primary dataset and one backup candidate, two reliable
             sources, and a feasibility explanation of 3 to 5 sentences.
-          links: ["card:design-data-check", "card:design-before-week-3"]
+          links: ["card:design-data-check"]
         - tag: Check
           text: |-
             Answer the six questions that a topic must pass before approval.
@@ -89,7 +89,7 @@ plan:
           text: |-
             Follow the ten-part report structure. Report the score, the baseline, error
             examples and limitations, and state which AI tools were used and for what.
-          links: ["guide:seminar-work-guidelines", "card:seminar-ai-tools"]
+          links: ["guide:seminar-work-guidelines"]
     - label: Weeks 13 to 15
       title: Final report, repository or appendices, and presentation
       why: |-
@@ -100,4 +100,4 @@ plan:
           text: |-
             Go through the minimum submission list: report, presentation, code or notebook,
             run instructions, repository link, statement on sources, data and AI tools.
-          links: ["guide:seminar-work-guidelines", "card:seminar-weights"]
+          links: ["guide:seminar-work-guidelines"]
