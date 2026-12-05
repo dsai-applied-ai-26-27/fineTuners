@@ -1,0 +1,5 @@
+# For the notebooks in notebooks/: pip install -r notebooks/requirements.txt
+pyyaml
+requests
+rank-bm25
+jupyter

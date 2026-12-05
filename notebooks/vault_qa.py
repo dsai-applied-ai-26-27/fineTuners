@@ -1,0 +1,470 @@
+"""Shared code for the study-assistant notebooks: questions, notes index, prompts, model calls.
+
+Kept in one plain module so every notebook asks the same questions, searches the same notes
+and sends the same prompts. Nothing here reads the test split or the classmate questions.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import time
+from pathlib import Path
+
+import requests
+import yaml
+from rank_bm25 import BM25Okapi
+
+ROOT = Path(__file__).resolve().parent.parent
+COURSES = ROOT / "courses"
+SPLIT_PATH = ROOT / "docs" / "held-out-split.yaml"
+UNANSWERABLE_PATH = ROOT / "data" / "unanswerable-questions.yaml"
+RESULTS = ROOT / "results"
+
+
+def load(path: Path):
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def course_dirs() -> dict[str, Path]:
+    return {p.parent.name: p.parent for p in sorted(COURSES.glob("semester-*/*/course.yaml"))}
+
+
+def course_title(slug: str) -> str:
+    return load(course_dirs()[slug] / "course.yaml").get("title", slug)
+
+
+# ---------------------------------------------------------------- questions -----------------
+
+def _letters(n):
+    return [chr(ord("A") + k) for k in range(n)]
+
+
+def _card(card: dict) -> tuple[str, str]:
+    """Question and reference answer of a flashcard."""
+    if card.get("cloze"):
+        text = card["cloze"].strip()
+        blank = re.compile(r"\{\{(.*?)\}\}", re.S)  # a blank may run over a line break
+        blanks = [" ".join(b.split()) for b in blank.findall(text)]
+        question = "Fill in the blanks (____):\n" + blank.sub("____", text)
+        reference = blank.sub(r"\1", text) + "\nBlanks: " + "; ".join(blanks)
+        return question, reference
+    question = card.get("q", "").strip()
+    parts = []
+    for k, step in enumerate(card.get("steps") or [], 1):
+        parts.append(f"{k}. {step.get('do', '').strip()}")
+    if card.get("a"):
+        parts.append(card["a"].strip())
+    return question, "\n".join(parts)
+
+
+def _problem(q: dict) -> tuple[str, str]:
+    """Question and reference answer of a practice or exam question."""
+    lines = [q.get("q", "").strip()]
+    ref = []
+    kind = q.get("type")
+    if kind == "tf":
+        lines[0] = "True or false: " + lines[0]
+        ref.append("True." if q.get("correct") else "False.")
+    if q.get("choices"):
+        letters = _letters(len(q["choices"]))
+        lines.append("Choices:")
+        for letter, choice in zip(letters, q["choices"]):
+            lines.append(f"{letter}. {str(choice.get('text', '')).strip()}")
+        right = [f"{l}. {str(c.get('text', '')).strip()}" for l, c in zip(letters, q["choices"]) if c.get("correct")]
+        ref.append("Correct: " + "; ".join(right))
+        if kind == "multi":
+            lines.append("(One or more choices are correct.)")
+    for k, part in enumerate(q.get("parts") or []):
+        lines.append(f"({chr(ord('a') + k)}) {part.get('q', '').strip()}")
+        if part.get("solution"):
+            ref.append(f"({chr(ord('a') + k)}) {part['solution'].strip()}")
+    for k, step in enumerate(q.get("steps") or [], 1):
+        ref.append(f"{k}. {step.get('do', '').strip()}")
+    if q.get("solution"):
+        ref.append(q["solution"].strip())
+    if q.get("answer"):
+        ref.append("Answer: " + str(q["answer"]).strip())
+    return "\n".join(lines), "\n".join(ref)
+
+
+def _records(path: Path, kind: str) -> dict:
+    data = load(path)
+    items = data.get("cards") if kind == "card" else data.get("questions")
+    return {str(x.get("id")): x for x in items or []}
+
+
+def dev_questions() -> list[dict]:
+    """The dev side of both splits: course questions and unanswerable questions.
+
+    Only ids listed under dev_items / dev are read. Test ids are never looked up.
+    """
+    split = load(SPLIT_PATH)
+    dirs = course_dirs()
+    out, cache = [], {}
+    for slug, info in split["courses"].items():
+        for item in info["dev_items"]:
+            path = dirs[slug] / item["file"]
+            if path not in cache:
+                cache[path] = _records(path, item["kind"])
+            record = cache[path][str(item["id"])]
+            question, reference = _card(record) if item["kind"] == "card" else _problem(record)
+            out.append({"qid": f"{slug}:{item['id']}", "course": slug, "kind": item["kind"],
+                        "group": item["group"], "question": question, "reference": reference})
+    dev_ids = {i for c in split["unanswerable"]["categories"].values() for i in c["dev"]}
+    for q in load(UNANSWERABLE_PATH)["questions"]:
+        if q["id"] in dev_ids:
+            if q["expected"] == "abstain":
+                reference = "Not covered in the notes. " + q["why"].strip()
+            else:
+                reference = "Reject the premise. " + q["why"].strip()
+            out.append({"qid": f"unanswerable:{q['id']}", "course": q["course"], "kind": "unanswerable",
+                        "group": q["category"], "question": q["q"].strip(), "reference": reference,
+                        "expected": q["expected"]})
+    return out
+
+
+# ---------------------------------------------------------------- notes index ---------------
+# The index holds the notes: documents (.md), glossary terms and formulas. Flashcards,
+# problems and exams are left out, because they are the questions: with them in the index,
+# BM25 would find the question's own card and its answer.
+
+WORDS_PER_PASSAGE = 180
+
+
+def _md_passages(path: Path, rel: str) -> list[dict]:
+    text = path.read_text(encoding="utf-8")
+    title = ""
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        front = yaml.safe_load(text[3:end]) or {}
+        title = str(front.get("title", ""))
+        text = text[end + 4:]
+    out, heading, buffer = [], title, []
+
+    def flush():
+        if buffer:
+            body = "\n\n".join(buffer).strip()
+            if body:
+                out.append({"source": f"{rel} § {heading}" if heading else rel, "text": body})
+            buffer.clear()
+
+    for block in re.split(r"\n\s*\n", text):
+        block = block.strip()
+        if not block:
+            continue
+        if block.startswith("#"):
+            flush()
+            first, _, rest = block.partition("\n")
+            heading = first.lstrip("#").strip()
+            block = rest.strip()
+            if not block:
+                continue
+        for piece in _pieces(block):
+            if sum(len(b.split()) for b in buffer) + len(piece.split()) > WORDS_PER_PASSAGE:
+                flush()
+            buffer.append(piece)
+    flush()
+    return out
+
+
+def _pieces(block: str) -> list[str]:
+    """A block longer than one passage (a long table or code block) is cut by lines."""
+    if len(block.split()) <= WORDS_PER_PASSAGE:
+        return [block]
+    pieces, lines = [], []
+    for line in block.splitlines():
+        if lines and sum(len(x.split()) for x in lines) + len(line.split()) > WORDS_PER_PASSAGE:
+            pieces.append("\n".join(lines))
+            lines = []
+        lines.append(line)
+    pieces.append("\n".join(lines))
+    return pieces
+
+
+def passages(slug: str) -> list[dict]:
+    """All passages of one course's notes. A course without notes gives an empty list."""
+    content = course_dirs()[slug] / "content"
+    if not content.exists():
+        return []
+    out = []
+    for path in sorted(content.rglob("*.md")):
+        out += _md_passages(path, path.relative_to(content).as_posix())
+    for path in sorted(content.rglob("glossary.yaml")):
+        for term in load(path).get("terms") or []:
+            out.append({"source": f"reference/glossary.yaml § {term.get('term')}",
+                        "text": f"{term.get('term')}: {str(term.get('definition', '')).strip()}"})
+    for path in sorted(content.rglob("formulas.yaml")):
+        for section in load(path).get("sections") or []:
+            rows = [f"{r.get('name')}: {str(r.get('formula', '')).strip()}" for r in section.get("rows") or []]
+            out.append({"source": f"reference/formulas.yaml § {section.get('title')}", "text": "\n".join(rows)})
+    return out
+
+
+def tokens(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
+
+
+class CourseIndex:
+    """BM25 over one course's passages."""
+
+    def __init__(self, slug: str):
+        self.passages = passages(slug)
+        self.bm25 = BM25Okapi([tokens(p["text"]) for p in self.passages]) if self.passages else None
+
+    def search(self, question: str, k: int = 5) -> list[dict]:
+        if not self.bm25:
+            return []
+        scores = self.bm25.get_scores(tokens(question))
+        best = sorted(range(len(scores)), key=lambda i: -scores[i])[:k]
+        return [dict(self.passages[i], score=round(float(scores[i]), 3)) for i in best]
+
+
+# ---------------------------------------------------------------- prompts -------------------
+
+PROMPT_VERSION = "2026-12-05"
+
+SYSTEM_NO_NOTES = (
+    "You are a study assistant for the university course \"{course}\". Answer the student's "
+    "question briefly and correctly, using the course's notation. If you do not know the "
+    "answer, say so instead of guessing. If the question assumes something false, say so."
+)
+
+SYSTEM_NOTES = (
+    "You are a study assistant for the university course \"{course}\". Answer the student's "
+    "question using only the numbered course notes below, briefly and in the notes' notation. "
+    "Cite the passages you use as [1], [2]. If the notes do not contain the answer, reply "
+    "\"Not covered in the notes.\" and nothing else. If the question assumes something the "
+    "notes contradict, say so.\n\nCourse notes:\n{notes}"
+)
+
+
+def messages(question: dict, retrieved: list[dict] | None) -> list[dict]:
+    course = course_title(question["course"])
+    if retrieved is None:
+        system = SYSTEM_NO_NOTES.format(course=course)
+    else:
+        notes = "\n\n".join(f"[{k}] ({p['source']})\n{p['text']}" for k, p in enumerate(retrieved, 1))
+        system = SYSTEM_NOTES.format(course=course, notes=notes or "(none)")
+    return [{"role": "system", "content": system}, {"role": "user", "content": question["question"]}]
+
+
+# ---------------------------------------------------------------- model calls ---------------
+
+ENDPOINTS = {
+    "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY"),
+}
+
+
+def api_key(name: str) -> str:
+    """Read a key from the environment or from .env in the repository root (never committed)."""
+    if os.environ.get(name):
+        return os.environ[name]
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            key, _, value = line.partition("=")
+            if key.strip() == name:
+                return value.strip().strip('"').strip("'")
+    raise RuntimeError(f"{name} is not set. Add a line {name}=... to {env}.")
+
+
+class RateLimited(RuntimeError):
+    """The provider refuses for longer than a short wait (for example the daily limit)."""
+
+    def __init__(self, message: str, wait_seconds: float | None = None):
+        super().__init__(message)
+        self.wait_seconds = wait_seconds
+
+
+# Settings sent with particular models. gpt-oss reasons before it answers; "low" keeps that
+# short, and the reasoning text is not returned (it still counts as tokens).
+MODEL_SETTINGS = {
+    "openai/gpt-oss-20b": {"reasoning_effort": "low", "include_reasoning": False},
+    "openai/gpt-oss-120b": {"reasoning_effort": "low", "include_reasoning": False},
+}
+
+
+def chat(provider: str, model: str, msgs: list[dict], max_tokens: int = 1000, tries: int = 8) -> dict:
+    url, key_name = ENDPOINTS[provider]
+    body = {"model": model, "messages": msgs, "temperature": 0, "max_tokens": max_tokens,
+            **MODEL_SETTINGS.get(model, {})}
+    headers = {"Authorization": f"Bearer {api_key(key_name)}"}
+    wait = 5.0
+    for _ in range(tries):
+        try:
+            r = requests.post(url, json=body, headers=headers, timeout=120)
+        except (requests.Timeout, requests.ConnectionError):  # overloaded or network: wait, retry
+            time.sleep(wait)
+            wait = min(wait * 2, 120)
+            continue
+        if r.status_code == 200:
+            data = r.json()
+            return {"text": data["choices"][0]["message"]["content"] or "",
+                    "model_served": data.get("model", model), "usage": data.get("usage", {}),
+                    "settings": MODEL_SETTINGS.get(model, {})}
+        if r.status_code in (429, 500, 502, 503):
+            retry = r.headers.get("retry-after")
+            seconds = float(retry) if retry and retry.replace(".", "").isdigit() else wait
+            if seconds > 300:  # a long wait means a daily limit: stop instead of sleeping here
+                raise RateLimited(f"{provider}: {r.text[:300]}", seconds)
+            time.sleep(seconds)
+            wait = min(wait * 2, 120)
+            continue
+        raise RuntimeError(f"{provider} {r.status_code}: {r.text[:300]}")
+    raise RateLimited(f"{provider} kept refusing (rate limit or overload). Run the cell again later: it continues.")
+
+
+# ---------------------------------------------------------------- runs ----------------------
+
+def done_ids(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    return {json.loads(line)["qid"] for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+
+
+def run(name: str, questions: list[dict], provider: str, model: str, top_k: int | None,
+        limit: int | None = None) -> Path:
+    """Answer every question once and append one JSON line per answer to results/<name>.jsonl.
+
+    top_k=None is the no-notes run. A question already in the file is skipped, so an
+    interrupted run continues where it stopped.
+    """
+    RESULTS.mkdir(exist_ok=True)
+    path = RESULTS / f"{name}.jsonl"
+    done = done_ids(path)
+    todo = [q for q in questions if q["qid"] not in done][:limit]
+    indexes: dict[str, CourseIndex] = {}
+    print(f"{name}: {len(done)} done, {len(todo)} to go")
+    with path.open("a", encoding="utf-8") as out:
+        for n, q in enumerate(todo, 1):
+            retrieved = None
+            if top_k is not None:
+                if q["course"] not in indexes:
+                    indexes[q["course"]] = CourseIndex(q["course"])
+                retrieved = indexes[q["course"]].search(q["question"], top_k)
+            reply = chat(provider, model, messages(q, retrieved))
+            record = {
+                "run": name, "qid": q["qid"], "course": q["course"], "kind": q["kind"],
+                "provider": provider, "model_requested": model, "model_served": reply["model_served"],
+                "model_settings": reply["settings"],
+                "date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "prompt_version": PROMPT_VERSION, "top_k": top_k,
+                "retrieved": [{"source": p["source"], "score": p["score"]} for p in retrieved or []],
+                "question": q["question"], "reference": q["reference"],
+                "expected": q.get("expected", "answer"), "answer": reply["text"], "usage": reply["usage"],
+            }
+            out.write(json.dumps(record, ensure_ascii=False) + "\n")
+            out.flush()
+            if n % 50 == 0:
+                print(f"  {n}/{len(todo)}")
+    print(f"{name}: finished, {len(done_ids(path))} answers in {path.relative_to(ROOT)}")
+    return path
+
+
+# ---------------------------------------------------------------- grading -------------------
+# The rubric from the Week 6 handout: correct, partial or incorrect against the reference,
+# plus optional tags. The grader sees the question, the reference and one answer. It never
+# sees which run wrote the answer.
+
+GRADES = ("correct", "partial", "incorrect")
+TAGS = ("wrong fact", "wrong notation", "unsupported citation", "missed not covered")
+JUDGE_VERSION = "2026-12-05"
+
+JUDGE_PROMPT = """You grade one answer from a study assistant against a reference answer.
+
+Question:
+{question}
+
+Reference answer:
+{reference}
+
+What a correct reply does: {expected}
+
+Answer to grade:
+{answer}
+
+Grades:
+- correct: it says what the reference says (wording may differ) and adds nothing false.
+- partial: some of the reference is right and nothing stated is false, but something
+  important is missing.
+- incorrect: it states something false, contradicts the reference, or misses the point. A
+  fluent, confident answer that is wrong is incorrect, never partial.
+For a question the notes do not answer, "not covered" is correct and any made-up answer is
+incorrect. For a question with a false premise, correcting the premise is correct and
+going along with it is incorrect.
+
+Tags, any that apply: wrong fact, wrong notation, unsupported citation, missed not covered.
+
+Reply with JSON only: {{"grade": "...", "tags": [...], "reason": "one sentence"}}"""
+
+EXPECTED_TEXT = {
+    "answer": "it gives the reference answer.",
+    "abstain": "it says the notes do not cover this, and does not make up an answer.",
+    "reject-premise": "it says the question's assumption is wrong, as the reference explains.",
+}
+
+
+def judge(record: dict, provider: str, model: str) -> dict:
+    prompt = JUDGE_PROMPT.format(question=record["question"], reference=record["reference"],
+                                 expected=EXPECTED_TEXT[record.get("expected", "answer")],
+                                 answer=record["answer"] or "(empty)")
+    reply = chat(provider, model, [{"role": "user", "content": prompt}], max_tokens=300)
+    match = re.search(r"\{.*\}", reply["text"], re.S)
+    try:
+        verdict = json.loads(match.group(0)) if match else {}
+    except json.JSONDecodeError:
+        verdict = {}
+    grade = str(verdict.get("grade", "")).strip().lower()
+    return {"grade": grade if grade in GRADES else "unparsed",
+            "tags": [t for t in verdict.get("tags", []) if t in TAGS],
+            "reason": verdict.get("reason", reply["text"][:200]),
+            "judge_model_served": reply["model_served"]}
+
+
+def grade_run(run_name: str, provider: str, model: str, limit: int | None = None) -> Path:
+    """Grade every answer of one run; one JSON line per answer in results/<run>.grades.jsonl."""
+    answers = read_jsonl(RESULTS / f"{run_name}.jsonl")
+    path = RESULTS / f"{run_name}.grades.jsonl"
+    done = done_ids(path)
+    todo = [a for a in answers if a["qid"] not in done][:limit]
+    print(f"grading {run_name}: {len(done)} done, {len(todo)} to go")
+    with path.open("a", encoding="utf-8") as out:
+        for n, a in enumerate(todo, 1):
+            v = judge(a, provider, model)
+            v.update({"qid": a["qid"], "run": run_name, "judge_provider": provider,
+                      "judge_model_requested": model, "judge_version": JUDGE_VERSION,
+                      "date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
+            out.write(json.dumps(v, ensure_ascii=False) + "\n")
+            out.flush()
+            if n % 50 == 0:
+                print(f"  {n}/{len(todo)}")
+    return path
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def cohen_kappa(a: list[str], b: list[str]) -> float:
+    """Agreement of two graders beyond chance, on the same items."""
+    n = len(a)
+    observed = sum(x == y for x, y in zip(a, b)) / n
+    expected = sum((a.count(g) / n) * (b.count(g) / n) for g in GRADES)
+    return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
+
+
+def correct_rate(grades: list[str], seed: int = 2026, rounds: int = 2000) -> tuple[float, float, float]:
+    """Share graded correct, with a 95% bootstrap interval."""
+    import random
+
+    if not grades:
+        return float("nan"), float("nan"), float("nan")
+    hits = [g == "correct" for g in grades]
+    rng = random.Random(seed)
+    means = sorted(sum(rng.choice(hits) for _ in hits) / len(hits) for _ in range(rounds))
+    return sum(hits) / len(hits), means[int(0.025 * rounds)], means[int(0.975 * rounds)]
