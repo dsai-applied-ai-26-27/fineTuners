@@ -95,13 +95,6 @@ cards:
       It now has a method under test, a bounded task, a dataset whose use is legitimate,
       and an analysis beyond one score.
 
-  - id: design-six-areas
-    q: |-
-      Name the six project areas offered in week 2.
-    a: |-
-      Language and document AI; computer vision; predictive analytics; time series and
-      anomalies; recommendation; AI systems and monitoring.
-
   - id: design-smallest-stack
     q: |-
       When is the technology chosen, and how much of it?
@@ -171,67 +164,6 @@ cards:
       - Can success be measured?
       - What is the single most important improvement?
 
-  - id: design-before-week-3
-    q: |-
-      What has to be ready before week 3?
-    a: |-
-      A revised canvas, one realistic primary dataset and one backup candidate, two
-      reliable sources, and a feasibility explanation of 3 to 5 sentences.
-
-  - id: seminar-components
-    hy: true
-    topic: seminar
-    q: |-
-      Name the five required components of the seminar work, with their scope.
-    a: |-
-      - Topic proposal: 1 to 2 pages.
-      - Literature review: 3 to 5 sources, more if needed.
-      - Prototype or analysis: depends on the topic.
-      - Final report: 8 to 12 pages.
-      - Presentation: concise, with discussion.
-
-  - id: seminar-weights
-    hy: true
-    topic: seminar
-    q: |-
-      Give the six assessment criteria of the seminar work with their weights.
-    a: |-
-      - Problem definition and work plan: 15%.
-      - Literature and existing solutions review: 15%.
-      - Methodology and practical implementation: 25%.
-      - Evaluation and critical analysis: 20%.
-      - Final report: 15%.
-      - Presentation and discussion: 10%.
-    note: |-
-      Methodology plus evaluation is 45%. Submitting code or a presentation is not
-      sufficient: understanding has to be shown.
-
-  - id: seminar-schedule
-    topic: seminar
-    q: |-
-      What is the deliverable at the end of weeks 1 and 2, 3 and 4, 5 and 6, 7 to 10, 11 and
-      12, and 13 to 15?
-    a: |-
-      - 1 and 2: statement of interest or initial topic proposal.
-      - 3 and 4: topic proposal with work plan.
-      - 5 and 6: short interim presentation or consultation.
-      - 7 to 10: working version of the solution and preliminary results.
-      - 11 and 12: draft final report.
-      - 13 to 15: final report, repository or appendices, and presentation.
-
-  - id: seminar-ai-tools
-    hy: true
-    topic: seminar
-    q: |-
-      What are the rules for using AI tools in the seminar work?
-    a: |-
-      - Use is allowed, for ideas, coding help, explanations, summaries, examples and
-        language, but it must be transparent.
-      - You may not submit work you do not understand or cannot explain.
-      - The report states which tools were used and for what purpose.
-      - Results obtained with AI tools must be checked, tested and critically reviewed.
-      - All data sources, papers, libraries and models are cited.
-
   - id: seminar-good-topic
     topic: seminar
     q: |-
@@ -240,11 +172,3 @@ cards:
       Not ambition. A clear problem, available data or a realistic scenario, a measurable
       or explainable result, room for critical analysis, and a scope feasible for one
       semester.
-
-  - id: seminar-literature-review
-    topic: seminar
-    q: |-
-      What does the instructor require of the literature review beyond describing sources?
-    a: |-
-      A critical comparison of alternatives, and a clear explanation of why the selected
-      approach is appropriate, connected to your own work.

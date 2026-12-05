@@ -18,7 +18,7 @@ We wrote it from our own DSAI courses. It is study material: notes, flashcards, 
 
 **Approximate size**
 
-39 courses, and 11 of them have any content. Those 11 have 71 documents (about 106,000 words), 851 flashcards, 144 practice problems, 7 exam questions (one mock paper), 251 glossary terms and 252 formulas.
+39 courses, and 11 of them have any content. Those 11 have 71 documents (about 106,000 words), 844 flashcards, 140 practice problems, 7 exam questions (one mock paper), 251 glossary terms and 252 formulas.
 
 **Target or label**
 
@@ -26,7 +26,7 @@ Every card has an answer, a derivation, or a cloze. Every practice problem has a
 
 **License or terms, and course use**
 
-We wrote the notes ourselves from the lectures, and no lecture slides are copied in. Using them for this course is fine. The repository is public. Transcribed past exams, past homework and sample papers were taken out of it, history included, after the Week 7 feedback, so they are not part of the dataset or of any result.
+We wrote the notes ourselves from the lectures, and no lecture slides are copied in. Using them for this course is fine. The repository is public. Transcribed past exams, past homework and sample papers were taken out of it, history included, after the Week 7 feedback, so they are not part of the dataset or of any result. Questions about how a course is run (deadlines, grading, attendance, seminar rules) were taken out as well: they are not theory.
 
 **Quality issues**
 

@@ -2161,35 +2161,15 @@ courses:
   aai:
     method: group
     note: Whole groups are on one side.
-    n_items: 23
-    n_dev: 17
-    n_test: 6
+    n_items: 16
+    n_dev: 15
+    n_test: 1
     test_groups:
     - topic:seminar
     dev_groups:
     - topic:design
     test_items:
-    - id: seminar-components
-      kind: card
-      group: topic:seminar
-      file: content/decks/project-design.yaml
-    - id: seminar-weights
-      kind: card
-      group: topic:seminar
-      file: content/decks/project-design.yaml
-    - id: seminar-schedule
-      kind: card
-      group: topic:seminar
-      file: content/decks/project-design.yaml
-    - id: seminar-ai-tools
-      kind: card
-      group: topic:seminar
-      file: content/decks/project-design.yaml
     - id: seminar-good-topic
-      kind: card
-      group: topic:seminar
-      file: content/decks/project-design.yaml
-    - id: seminar-literature-review
       kind: card
       group: topic:seminar
       file: content/decks/project-design.yaml
@@ -2226,10 +2206,6 @@ courses:
       kind: card
       group: topic:design
       file: content/decks/project-design.yaml
-    - id: design-six-areas
-      kind: card
-      group: topic:design
-      file: content/decks/project-design.yaml
     - id: design-smallest-stack
       kind: card
       group: topic:design
@@ -2258,15 +2234,11 @@ courses:
       kind: card
       group: topic:design
       file: content/decks/project-design.yaml
-    - id: design-before-week-3
-      kind: card
-      group: topic:design
-      file: content/decks/project-design.yaml
   dms:
     method: group
     note: Whole groups are on one side.
-    n_items: 130
-    n_dev: 90
+    n_items: 126
+    n_dev: 86
     n_test: 40
     test_groups:
     - file:lab-3-preparation
@@ -2780,22 +2752,6 @@ courses:
       group: file:lab-preparation-practice
       file: content/problems/lab-preparation-practice.yaml
     - id: prep-q11
-      kind: problem
-      group: file:lab-preparation-practice
-      file: content/problems/lab-preparation-practice.yaml
-    - id: prep-q12
-      kind: problem
-      group: file:lab-preparation-practice
-      file: content/problems/lab-preparation-practice.yaml
-    - id: prep-q13
-      kind: problem
-      group: file:lab-preparation-practice
-      file: content/problems/lab-preparation-practice.yaml
-    - id: prep-q14
-      kind: problem
-      group: file:lab-preparation-practice
-      file: content/problems/lab-preparation-practice.yaml
-    - id: prep-q15
       kind: problem
       group: file:lab-preparation-practice
       file: content/problems/lab-preparation-practice.yaml

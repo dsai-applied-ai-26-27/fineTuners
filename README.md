@@ -23,7 +23,7 @@ Fine-tuning is tried only if prompting cannot fix notation, answer format or cit
 | [notebooks/02_baseline_bm25.ipynb](notebooks/02_baseline_bm25.ipynb) | B0 and B1 on the dev questions. Every answer goes to `results/` with the model id, the date and the passages used. |
 | [notebooks/03_grade_and_compare.ipynb](notebooks/03_grade_and_compare.ipynb) | Grading (both of us by hand on 50 answers, a model from another family on all of them, blind to the run) and the comparison. |
 | `notebooks/vault_qa.py` | Code the notebooks share: questions, notes index, prompts, model calls, grading. |
-| [docs/held-out-split.yaml](docs/held-out-split.yaml) | The split, seed 2026: 690 dev and 312 test questions by topic, and the 41 unanswerable questions by category (22 dev, 19 test). |
+| [docs/held-out-split.yaml](docs/held-out-split.yaml) | The split, seed 2026: 684 dev and 307 test questions by topic, and the 41 unanswerable questions by category (22 dev, 19 test). |
 | [data/unanswerable-questions.yaml](data/unanswerable-questions.yaml) | 41 questions the notes do not answer, or answer the other way. |
 | [data/classmate-questions.yaml](data/classmate-questions.yaml) | 25 questions from a classmate in their own words. Test only, reported separately. |
 | [docs/data-cards.md](docs/data-cards.md) | The data cards. |
