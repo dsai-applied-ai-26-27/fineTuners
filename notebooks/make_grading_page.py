@@ -21,17 +21,21 @@ def build() -> Path:
         key = {r["item"]: (r["run"], r["qid"]) for r in csv.DictReader(f)}
     with (GRADES_DIR / "sample50.csv").open(encoding="utf-8-sig") as f:
         sheet = list(csv.DictReader(f))
-    answers = {run: {a["qid"]: a for a in vq.read_jsonl(vq.RESULTS / f"{run}.jsonl")} for run in {r for r, _ in key.values()}}
-    gemini = {run: {g["qid"]: g for g in vq.read_jsonl(vq.RESULTS / f"{run}.grades.jsonl")} for run in answers}
+    # The sample is fixed: its answers are in sample50.csv and the model's grades of exactly those
+    # answers in sample50_gemini.jsonl, both written when the sample was drawn.
+    gemini = {g["item"]: g for g in vq.read_jsonl(GRADES_DIR / "sample50_gemini.jsonl")}
     titles = {slug: vq.course_title(slug) for slug in {r["course"] for r in sheet}}
     items = []
     for row in sheet:
         run, qid = key[row["item"]]
-        g = gemini[run].get(qid)
+        g = gemini.get(row["item"])
+        expected = "abstain" if qid.startswith("unanswerable:") else "answer"
+        if row["reference"].startswith("Reject the premise."):
+            expected = "reject-premise"
         items.append({
             "item": row["item"], "course": titles[row["course"]],
             "question": row["question"], "reference": row["reference"], "answer": row["answer"],
-            "expected": vq.EXPECTED_TEXT[answers[run][qid].get("expected", "answer")],
+            "expected": vq.EXPECTED_TEXT[expected],
             "gemini": {"grade": g["grade"], "tags": g["tags"], "reason": g["reason"]} if g else None,
         })
     page = TEMPLATE.replace("/*DATA*/", json.dumps({"items": items, "tags": list(vq.TAGS)}, ensure_ascii=False)
