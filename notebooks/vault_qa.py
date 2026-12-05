@@ -255,6 +255,16 @@ def messages(question: dict, retrieved: list[dict] | None) -> list[dict]:
 ENDPOINTS = {
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY"),
+    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
+}
+
+# Through OpenRouter each model is pinned to the provider we use directly, with no fallback,
+# so the replies come from the same setup as the direct calls.
+ROUTE_SETTINGS = {
+    ("openrouter", "openai/gpt-oss-20b"): {"provider": {"order": ["groq"], "allow_fallbacks": False},
+                                           "reasoning": {"effort": "low", "exclude": True}},
+    ("openrouter", "google/gemini-3.5-flash-lite"): {"provider": {"order": ["google-ai-studio"],
+                                                                  "allow_fallbacks": False}},
 }
 
 
@@ -287,16 +297,47 @@ MODEL_SETTINGS = {
 }
 
 
-def chat(provider: str, model: str, msgs: list[dict], max_tokens: int = 1000, tries: int = 8) -> dict:
-    url, key_name = ENDPOINTS[provider]
-    body = {"model": model, "messages": msgs, "temperature": 0, "max_tokens": max_tokens,
-            **MODEL_SETTINGS.get(model, {})}
-    headers = {"Authorization": f"Bearer {api_key(key_name)}"}
+# Each of us has a key per provider: the main one and _ALT. Calls take turns between the keys
+# that are set, and a key that is refused rests until the provider says it can be used again.
+KEY_NAMES = {provider: (name, name + "_ALT") for provider, (_, name) in ENDPOINTS.items()}
+_resting_until: dict[str, float] = {}
+_turn = [0]
+
+
+def _keys(provider: str) -> list[tuple[str, str]]:
+    keys = []
+    for name in KEY_NAMES[provider]:
+        try:
+            keys.append((name, api_key(name)))
+        except RuntimeError:
+            pass
+    if not keys:
+        raise RuntimeError(f"No key for {provider}: add {KEY_NAMES[provider][0]}=... to {ROOT / '.env'}.")
+    return keys
+
+
+def chat(provider: str, model: str, msgs: list[dict], max_tokens: int = 1000, tries: int = 16) -> dict:
+    url = ENDPOINTS[provider][0]
+    settings = ROUTE_SETTINGS.get((provider, model)) or MODEL_SETTINGS.get(model, {})
+    body = {"model": model, "messages": msgs, "temperature": 0, "max_tokens": max_tokens, **settings}
     wait = 5.0
     for _ in range(tries):
+        keys = _keys(provider)
+        now = time.time()
+        ready = [k for k in keys if _resting_until.get(k[0], 0) <= now]
+        if not ready:
+            pause = min(_resting_until[name] for name, _ in keys) - now
+            if pause > 300:  # every key is out for a long time, as with a daily limit
+                raise RateLimited(f"{provider}: every key is resting for {pause / 60:.0f} min", pause)
+            time.sleep(pause)
+            continue
+        name, key = ready[_turn[0] % len(ready)]
+        _turn[0] += 1
         try:
-            r = requests.post(url, json=body, headers=headers, timeout=120)
-        except (requests.Timeout, requests.ConnectionError):  # overloaded or network: wait, retry
+            r = requests.post(url, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=120)
+        except (requests.Timeout, requests.ConnectionError) as e:  # overloaded or network: wait, retry
+            print(f"    {time.strftime('%H:%M:%S')} {provider} {name}: {type(e).__name__}, retry in {wait:.0f} s",
+                  flush=True)
             time.sleep(wait)
             wait = min(wait * 2, 120)
             continue
@@ -304,13 +345,13 @@ def chat(provider: str, model: str, msgs: list[dict], max_tokens: int = 1000, tr
             data = r.json()
             return {"text": data["choices"][0]["message"]["content"] or "",
                     "model_served": data.get("model", model), "usage": data.get("usage", {}),
-                    "settings": MODEL_SETTINGS.get(model, {})}
+                    "settings": settings, "served_by": data.get("provider", provider)}
         if r.status_code in (429, 500, 502, 503):
             retry = r.headers.get("retry-after")
             seconds = float(retry) if retry and retry.replace(".", "").isdigit() else wait
-            if seconds > 300:  # a long wait means a daily limit: stop instead of sleeping here
-                raise RateLimited(f"{provider}: {r.text[:300]}", seconds)
-            time.sleep(seconds)
+            _resting_until[name] = time.time() + seconds
+            print(f"    {time.strftime('%H:%M:%S')} {provider} {name}: {r.status_code}, resting {seconds:.0f} s. "
+                  f"{r.text[:120]}", flush=True)
             wait = min(wait * 2, 120)
             continue
         raise RuntimeError(f"{provider} {r.status_code}: {r.text[:300]}")
@@ -349,7 +390,7 @@ def run(name: str, questions: list[dict], provider: str, model: str, top_k: int 
             record = {
                 "run": name, "qid": q["qid"], "course": q["course"], "kind": q["kind"],
                 "provider": provider, "model_requested": model, "model_served": reply["model_served"],
-                "model_settings": reply["settings"],
+                "model_settings": reply["settings"], "served_by": reply["served_by"],
                 "date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "prompt_version": PROMPT_VERSION, "top_k": top_k,
                 "retrieved": [{"source": p["source"], "score": p["score"]} for p in retrieved or []],
@@ -412,16 +453,28 @@ def judge(record: dict, provider: str, model: str) -> dict:
                                  expected=EXPECTED_TEXT[record.get("expected", "answer")],
                                  answer=record["answer"] or "(empty)")
     reply = chat(provider, model, [{"role": "user", "content": prompt}], max_tokens=300)
-    match = re.search(r"\{.*\}", reply["text"], re.S)
+    verdict = parse_verdict(reply["text"])
+    return dict(verdict, judge_model_served=reply["model_served"], judge_served_by=reply["served_by"],
+                judge_cost=reply["usage"].get("cost"))
+
+
+def parse_verdict(text: str) -> dict:
+    """The grader's JSON reply. Falls back to reading the fields by pattern, because a reply
+    can carry LaTeX backslashes (\\log) that strict JSON refuses."""
+    match = re.search(r"\{.*\}", text, re.S)
     try:
         verdict = json.loads(match.group(0)) if match else {}
     except json.JSONDecodeError:
-        verdict = {}
+        grade = re.search(r'"grade"\s*:\s*"(\w+)"', text)
+        tags = re.search(r'"tags"\s*:\s*\[(.*?)\]', text, re.S)
+        reason = re.search(r'"reason"\s*:\s*"(.*?)"\s*\}', text, re.S)
+        verdict = {"grade": grade.group(1) if grade else "",
+                   "tags": re.findall(r'"([^"]+)"', tags.group(1)) if tags else [],
+                   "reason": reason.group(1) if reason else text[:200]}
     grade = str(verdict.get("grade", "")).strip().lower()
     return {"grade": grade if grade in GRADES else "unparsed",
             "tags": [t for t in verdict.get("tags", []) if t in TAGS],
-            "reason": verdict.get("reason", reply["text"][:200]),
-            "judge_model_served": reply["model_served"]}
+            "reason": verdict.get("reason", text[:200])}
 
 
 def grade_run(run_name: str, provider: str, model: str, limit: int | None = None) -> Path:

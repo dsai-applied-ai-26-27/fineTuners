@@ -1,0 +1,841 @@
+﻿item,course,question,reference,answer,grade,tags
+s01,lugd,"On a precision-recall curve, why does precision not fall to 0 at recall 1?","Retrieving every item gives precision equal to the share of relevant items among the
+rated test items, which is high because observed ratings are skewed upwards (0.7 on
+the slide).","Because retrieving everything gives a precision equal to the share of relevant items among the rated test items (not zero). The curve therefore does not drop to 0 at recall = 1, as the observed ratings are skewed upwards [1].",,
+s02,cda,"How is the market-basket data physically stored, and why does that shape the algorithms?","Typically in **flat files rather than a database**, stored on disk, **basket by basket**. Items are positive integers and the boundaries between baskets are −1.\
+\
+Baskets are small but there are many of them and many items, so you **expand baskets into pairs, triples etc. as you read them**, using k nested loops to generate all sets of size k.","**Physical storage of market‑basket data**
+
+| Representation | Storage format | Typical file/DB layout |
+|----------------|----------------|------------------------|
+| **Transaction‑by‑transaction** | Each row = one basket (transaction ID + list of item IDs) | CSV, Parquet, or a relational table `Transactions(TID, ItemID)` with a many‑to‑many join table |
+| **Item‑by‑transaction (binary matrix)** | Sparse matrix `M ∈ {0,1}^{n_items × n_transactions}` | Compressed sparse row (CSR) or column (CSC) format, or a column‑store DB (e.g., Parquet) |
+| **Itemset‑by‑frequency** | Each row = frequent itemset + support count | Flat file or key‑value store (e.g., `Itemset → count`) |
+
+**Why the storage shape matters for algorithms**
+
+1. **Access pattern**  
+   - *Transaction‑by‑transaction* is natural for algorithms that scan each basket once (e.g., Apriori, FP‑Growth).  
+   - *Binary matrix* is convenient for algorithms that need fast row/column operations (e.g., matrix‑based association rules, frequent‑itemset mining via bit‑set intersections).
+
+2. **Memory footprint**  
+   - Sparse matrix formats keep only non‑zero entries, reducing memory for high‑cardinality, low‑density data.  
+   - Flat transaction lists avoid the overhead of a dense matrix but require more I/O when many items per basket.
+
+3. **Parallelism & I/O**  
+   - Column‑store formats (Parquet) allow efficient column pruning, useful for algorithms that only need a subset of items.  
+   - Row‑store formats are better for streaming algorithms that process one transaction at a time.
+
+4. **Algorithmic complexity**  
+   - FP‑Growth builds a prefix‑tree from the transaction list; its runtime depends on the number of transactions and average basket size.  
+   - Bit‑set intersection methods (used in Eclat) rely on the binary matrix representation; their speed depends on the sparsity of the matrix.
+
+In short, the chosen physical layout dictates which data structures (lists, matrices, trees) the algorithm can exploit, influencing both I/O cost and computational complexity.",,
+s03,lugd,"User $u$ has an average rating of $3.0$. We predict $u$'s rating for item $j$ from three
+neighbours, using
+
+$$r^*_{uj} = \bar r_u + K \sum_{v \in N_j(u)} w_{uv}\,(r_{vj} - \bar r_v), \qquad K = \frac{1}{\sum_{v \in N_j(u)} |w_{uv}|}$$
+
+| Neighbour | Similarity $w_{uv}$ | Rating $r_{vj}$ | Average rating of $v$ |
+|---|---|---|---|
+| $v_1$ | 0.8 | 5 | 4.0 |
+| $v_2$ | 0.4 | 2 | 3.0 |
+| $v_3$ | -0.5 | 1 | 2.0 |
+
+What is the predicted rating $r^*_{uj}$?
+Choices:
+A. 2.53
+B. 3.33
+C. 3.53
+D. 4.29","Correct: C. 3.53
+Work with deviations from each neighbour's own mean:
+
+- $v_1$: $0.8 \cdot (5 - 4) = 0.8$
+- $v_2$: $0.4 \cdot (2 - 3) = -0.4$
+- $v_3$: $-0.5 \cdot (1 - 2) = +0.5$ (a dissimilar user who rated below their mean
+  pushes the prediction up)
+
+Sum $0.9$; normaliser $K = 1/(|0.8| + |0.4| + |{-0.5}|) = 1/1.7$. Then
+$r^*_{uj} = 3.0 + 0.9/1.7 = 3.53$: answer C. The same computation as the lecture's
+worked example in [](lecture:02-collaborative-filtering-i).","First compute the weighted deviations:
+
+\[
+\begin{aligned}
+v_1 &: 0.8\,(5-4)=0.8\\
+v_2 &: 0.4\,(2-3)=-0.4\\
+v_3 &: -0.5\,(1-2)=0.5
+\end{aligned}
+\]
+
+Sum of weighted deviations:
+
+\[
+\sum_{v} w_{uv}(r_{vj}-\bar r_v)=0.8-0.4+0.5=0.9
+\]
+
+Sum of absolute similarities:
+
+\[
+\sum_{v} |w_{uv}|=0.8+0.4+0.5=1.7
+\]
+
+Thus
+
+\[
+K=\frac{1}{1.7}\approx 0.5882
+\]
+
+Finally,
+
+\[
+r^*_{uj}= \bar r_u + K \times 0.9
+          = 3.0 + 0.5882 \times 0.9
+          \approx 3.0 + 0.5294
+          \approx 3.53
+\]
+
+So the predicted rating is **3.53** (option **C**).",,
+s04,rf,"Fill in the blanks (____):
+Forward kinematics computes the ____ from known ____:
+$\boldsymbol{T}^0_n(\boldsymbol{q}) =$ ____.","Forward kinematics computes the tool pose from known joint values:
+$\boldsymbol{T}^0_n(\boldsymbol{q}) =$ $\boldsymbol{A}_1(q_1)\cdots\boldsymbol{A}_n(q_n)$.
+Blanks: tool pose; joint values; $\boldsymbol{A}_1(q_1)\cdots\boldsymbol{A}_n(q_n)$","Forward kinematics computes the **tool pose** from known **joint values**:  
+$\boldsymbol{T}^0_n(\boldsymbol{q}) = \boldsymbol{A}_1(q_1)\boldsymbol{A}_2(q_2)\cdots\boldsymbol{A}_n(q_n)$【1】【2】",,
+s05,lugd,Why is 1-NN called lazy or memory-based learning?,"Learning only stores the training examples; nothing is generalised until a query
+arrives, and then the class of the most similar example is returned.","1‑NN is called **lazy** (or **memory‑based**) because it **does not learn a model** during training.  
+Instead, it simply **stores** the entire training set in memory.  
+When a new instance \(x\) arrives, the algorithm **lazily** computes the distance to every stored point and returns the label of the nearest one.  
+Thus the “learning” phase is trivial (just memorization), and the actual computation is deferred until prediction.",,
+s06,lugd,Into which three parts does the expected test MSE at $x_0$ split?,"$$E\big(y_0 - \hat f(x_0)\big)^2 = \mathrm{Var}\big(\hat f(x_0)\big) + \big[\mathrm{Bias}\big(\hat f(x_0)\big)\big]^2 + \mathrm{Var}(\varepsilon)$$
+
+Variance, squared bias, and the irreducible error.","The expected test MSE at a point $x_0$ splits into three non‑negative parts:  
+
+1. **Variance** of the estimator $\hat f(x_0)$  
+2. **Squared bias** of the estimator $\hat f(x_0)$  
+3. **Irreducible error** $\mathrm{Var}(\varepsilon)$  
+
+[1]",,
+s07,lugd,"Precision, recall and F1 of a list?","$P = \frac{|\text{hit}|}{|\text{list}|}$, $R = \frac{|\text{hit}|}{|\text{relevant}|}$,
+$F_1 = \frac{2PR}{P + R}$.","**Precision, recall and F1 for a list of predictions**
+
+Let  
+
+* \(P\) = set of items the model predicts as positive (the list you have)  
+* \(T\) = set of true positives (ground‑truth positives)  
+
+Then  
+
+\[
+\text{Precision} = \frac{|P \cap T|}{|P|}
+\]
+
+\[
+\text{Recall} = \frac{|P \cap T|}{|T|}
+\]
+
+\[
+\text{F1} = 2 \cdot \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\]
+
+If the list contains no predictions (\(|P|=0\)), precision is undefined (often set to 0). If there are no true positives (\(|T|=0\)), recall is undefined (often set to 0). The F1 score is then 0.",,
+s08,cda,"How are recommenders evaluated, and what's wrong with the obvious metric?","Hold out known ratings as a test set and compare predictions against them. **RMSE = √( Σₓᵢ(rₓᵢ − r\*ₓᵢ)² / n )**, where rₓᵢ is predicted and r\*ₓᵢ is the true rating.\
+\
+**What's wrong:** in practice we care only about predicting **high** ratings, and RMSE penalises a method that does well on those and badly elsewhere. Narrow accuracy also misses **prediction diversity** (all items too similar), **context**, and the **order** of predictions.\
+\
+**Alternatives:** precision at top k, rank correlation (Spearman), coverage, ROC.","Recommender systems are evaluated by measuring how well the ranked list of items produced by the model matches the user’s true preferences.  
+Typical metrics (written in the notation of the course) are:
+
+| Metric | Formula (simplified) | What it captures |
+|--------|----------------------|------------------|
+| **Precision@k** | \(\displaystyle \text{Prec@k} = \frac{|\{ \text{relevant items in top‑k}\}|}{k}\) | Fraction of the top‑k items that are actually relevant. |
+| **Recall@k** | \(\displaystyle \text{Rec@k} = \frac{|\{ \text{relevant items in top‑k}\}|}{|\text{all relevant items for the user}|}\) | Fraction of all relevant items that appear in the top‑k. |
+| **MAP (Mean Average Precision)** | \(\displaystyle \text{MAP} = \frac{1}{|U|}\sum_{u\in U}\text{AP}_u,\;\text{AP}_u = \frac{1}{|\text{rel}_u|}\sum_{k}\text{Prec@k}\cdot \mathbf{1}\{k\in \text{rel}_u\}\) | Average precision over all users, weighted by the number of relevant items. |
+| **NDCG@k** | \(\displaystyle \text{NDCG@k} = \frac{1}{|U|}\sum_{u}\frac{\text{DCG}_u}{\text{IDCG}_u},\;\text{DCG}_u = \sum_{i=1}^{k}\frac{2^{rel_{ui}}-1}{\log_2(i+1)}\) | Discounted cumulative gain that rewards placing highly relevant items higher in the list. |
+
+### Why the “obvious” metric (e.g., accuracy or RMSE) is wrong
+
+1. **Accuracy / RMSE treat all items equally** – they only check whether a predicted rating equals the true rating (or how close it is).  
+2. **Relevance is implicit** – in many recommendation settings we only know that a user interacted with an item, not how *good* that item is.  
+3. **Ranking matters** – a recommender that puts a relevant item at position 10 is far less useful than one that puts it at position 1, but accuracy/RMSE would treat both predictions the same.  
+4. **Sparsity** – most users have interacted with only a tiny fraction of items; accuracy on the whole item set is dominated by the many “negative” (unseen) items, giving a misleadingly high score.
+
+Hence, ranking‑based metrics such as Precision@k, Recall@k, MAP, and NDCG are preferred because they evaluate the *order* of the recommended items and focus on the items that actually matter to the user.",,
+s09,rf,"When may you write $\boldsymbol{p}^0 = \boldsymbol{d}^0 + \boldsymbol{p}^1$, and why
+does it fail otherwise?","Only when the local axes are parallel to the global axes. If they are rotated, the
+two columns are expressed in different frames, and their components cannot be added
+until the local ones are converted to global components.","In the notation of the course,  
+
+\[
+\boldsymbol{p}^0 \;=\; \boldsymbol{d}^0 \;+\; \boldsymbol{p}^1
+\]
+
+is valid **only when** the displacement vector \(\boldsymbol{d}^0\) is expressed in the same reference frame as the position vector \(\boldsymbol{p}^1\).  
+In other words, \(\boldsymbol{d}^0\) must be the vector that takes you from the origin of joint 0 to the origin of joint 1 **in the base (or world) frame**. Then adding it to the position of joint 1 (also in the base frame) gives the position of joint 0 in that same frame.
+
+The equation fails when:
+
+1. **Different frames** – If \(\boldsymbol{d}^0\) is expressed in the local frame of joint 0 (or any other frame that is not the base), it must first be rotated into the base frame before it can be added to \(\boldsymbol{p}^1\).  
+2. **Mis‑aligned origins** – If the origins of the two frames are not coincident, the simple vector addition does not capture the required transformation.  
+3. **Non‑linear kinematics** – In cases involving rotations or non‑rigid transformations, the relationship is not a simple vector sum.
+
+So, write \(\boldsymbol{p}^0 = \boldsymbol{d}^0 + \boldsymbol{p}^1\) only when all vectors are expressed in the same (typically the base) frame; otherwise you must transform \(\boldsymbol{d}^0\) into that frame first.",,
+s10,rai,State equal opportunity as a formula and in words. How does equalized odds extend it?,"$$P(\hat Y = 1 \mid Y = 1, A = a) = P(\hat Y = 1 \mid Y = 1, A = b)$$
+
+The same true-positive rate for qualified people in every group. Equalized odds asks
+for equal TPR **and** equal FPR: the same error profile for every group.","**Equal Opportunity (EO)**  
+
+\[
+\Pr(\hat Y=1 \mid A=0,\, Y=1)=\Pr(\hat Y=1 \mid A=1,\, Y=1)
+\]
+
+*In words:* the true‑positive rate (TPR) of the predictor is the same for all protected groups \(A\).
+
+---
+
+**Equalized Odds (EOdds)**  
+
+\[
+\begin{aligned}
+\Pr(\hat Y=1 \mid A=0,\, Y=1)&=\Pr(\hat Y=1 \mid A=1,\, Y=1) \quad &(\text{TPR equality})\\
+\Pr(\hat Y=1 \mid A=0,\, Y=0)&=\Pr(\hat Y=1 \mid A=1,\, Y=0) \quad &(\text{FPR equality})
+\end{aligned}
+\]
+
+*In words:* equalized odds requires that both the true‑positive rate and the false‑positive rate be equal across all protected groups. Thus it extends equal opportunity by adding the constraint on the false‑positive rate in addition to the TPR constraint.",,
+s11,lugd,"When is the Bayes error zero, and can a training error below it be good news?","Zero only when the classes never overlap. A training error below the Bayes error means
+overfitting: no classifier beats it on new data.","- **When is the Bayes error zero?**  
+  Only when the classes never overlap: the Bayes classifier can then predict perfectly, so the Bayes error rate is 0. [1]4
+
+- **Can a training error below the Bayes error be good news?**  
+  No. A training error lower than the Bayes error indicates over‑fitting: the model has learned noise in the training set and its test error will be at least the Bayes error (and usually higher). [1]3",,
+s12,dms,"Which line builds $G(s) = \dfrac{2}{3s + 1}$?
+Choices:
+A. `G = tf([2], [3, 1]);`
+B. `G = tf([3, 1], [2]);`
+C. `G = tf([2], [1, 3]);`
+D. `G = 2 / (3*t + 1);`","Correct: A. `G = tf([2], [3, 1]);`","The correct MATLAB command is
+
+**A.** `G = tf([2], [3, 1]);`
+
+This creates the transfer function \(G(s)=\frac{2}{3s+1}\).",,
+s13,mai3,Why does the course restrict to $p \ge 1$?,"For $0 < p < 1$ the triangle inequality fails. Example: $\|\chi_{[0,1]} + \chi_{[1,2]}\|_{1/2} = 4 > 1 + 1$.","In the course we work with the Lebesgue spaces \(L^{p}(\Omega)\) defined by  
+
+\[
+\|f\|_{p}=\Bigl(\int_{\Omega}|f(x)|^{p}\,dx\Bigr)^{1/p},
+\qquad 1\le p<\infty ,
+\]
+
+and \(L^{\infty}(\Omega)\) with the essential supremum norm.  
+The restriction \(p\ge 1\) is imposed for the following reasons:
+
+| Property | Why \(p\ge 1\) is needed | What fails for \(0<p<1\) |
+|----------|--------------------------|------------------------|
+| **Norm** | \(\|\cdot\|_{p}\) satisfies the triangle inequality (Minkowski). | For \(0<p<1\) the triangle inequality fails; \(\|\cdot\|_{p}\) is only a quasi‑norm. |
+| **Banach space** | \(L^{p}\) is complete (a Banach space). | \(L^{p}\) is not complete; Cauchy sequences may not converge in \(L^{p}\). |
+| **Duality** | The dual of \(L^{p}\) is \(L^{q}\) with \(1/p+1/q=1\). | Duality theory breaks down; \(L^{p}\) has no non‑trivial dual for \(p<1\). |
+| **Hölder’s inequality** | \(\int |fg|\le \|f\|_{p}\|g\|_{q}\). | Hölder’s inequality does not hold; integrals of products can be infinite. |
+| **Interpolation** | Real and complex interpolation between \(L^{p}\) spaces works. | Interpolation theory is not applicable. |
+
+Because the course relies on these functional‑analytic tools (normed space structure, duality, Hölder, Minkowski, etc.) we restrict to \(p\ge 1\). For \(0<p<1\) the spaces are still useful in some contexts (e.g., quasi‑Banach spaces), but they do not fit the framework we study.",,
+s14,mai3,"Let $X$ be infinite and $\mathcal{A}$ the subsets of $X$ that are finite or have
+finite complement. Prove that $\mathcal{A}$ is not a σ-algebra.","1. Choose distinct points $x_1, x_2, x_3, \dots$ in $X$.
+2. Each singleton $\{x_{2k}\}$ is finite, hence in $\mathcal{A}$.
+3. Their countable union $E = \{x_2, x_4, x_6, \dots\}$ is infinite, and
+$X \setminus E$ contains $x_1, x_3, x_5, \dots$, so it is infinite too.
+4. So $E \notin \mathcal{A}$: $\mathcal{A}$ is not closed under countable unions.
+$\mathcal{A}$ is an algebra (closed under complements and **finite** unions) but not a
+σ-algebra.","Let \(X\) be an infinite set and  
+
+\[
+\mathcal A=\{A\subseteq X:\;A\text{ is finite or }X\setminus A\text{ is finite}\}
+\]
+
+(the “finite–cofinite” family).  
+To be a \(\sigma\)-algebra \(\mathcal A\) must be closed under countable unions.  
+We exhibit a countable family of sets in \(\mathcal A\) whose union is **not** in \(\mathcal A\).
+
+---
+
+### Construction
+
+Because \(X\) is infinite, we can choose a countable sequence of distinct points  
+\(\{x_n:n\in\mathbb N\}\subseteq X\).  
+For each \(n\in\mathbb N\) set  
+
+\[
+A_n=\{x_n\}.
+\]
+
+Each \(A_n\) is a singleton, hence finite; thus \(A_n\in\mathcal A\) for all \(n\).
+
+Consider the countable union
+
+\[
+A=\bigcup_{n\in\mathbb N}A_n=\{x_n:n\in\mathbb N\}.
+\]
+
+The set \(A\) is countably infinite.  
+Since \(X\) is infinite, the complement \(X\setminus A\) is also infinite (it contains all points of \(X\) that are not among the \(x_n\)).  
+Hence \(A\) is neither finite nor co‑finite, so \(A\notin\mathcal A\).
+
+---
+
+### Conclusion
+
+We have found a countable family \(\{A_n\}_{n\in\mathbb N}\subseteq\mathcal A\) whose union \(A\) does not belong to \(\mathcal A\).  
+Therefore \(\mathcal A\) is **not** closed under countable unions and consequently is **not** a \(\sigma\)-algebra.",,
+s15,rai,Name the four societal and environmental concerns that go beyond the individual model.,"Energy and resources (energy and water use), labour (labelling, moderation, job
+displacement), the information ecosystem (deepfakes, misinformation) and
+concentration of power (compute, data and expertise with few organisations).","The course identifies **four societal and environmental concerns that extend beyond the scope of a single model**:
+
+1. **Fairness & Bias** – ensuring that AI systems do not perpetuate or amplify social inequities.  
+2. **Accountability & Governance** – establishing clear responsibility for decisions made by AI.  
+3. **Transparency & Explainability** – making the operation of AI systems understandable to stakeholders.  
+4. **Environmental Impact** – considering the carbon footprint and resource use of training and deploying AI.",,
+s16,ads2,Climbing stairs with 1- or 2-steps: recurrence and base cases.,"$\text{ways}(n) = \text{ways}(n-1) + \text{ways}(n-2)$, $\text{ways}(0) = \text{ways}(1) = 1$:
+the Fibonacci recurrence.","Let \(f(n)\) denote the number of ways to climb a staircase of \(n\) steps when you may take either 1 or 2 steps at a time.
+
+**Recurrence**
+
+\[
+f(n)=f(n-1)+f(n-2)\qquad (n\ge 2)
+\]
+
+*Reason*: The first move can be a single step (leaving \(n-1\) steps) or a double step (leaving \(n-2\) steps). The total ways are the sum of the two possibilities.
+
+**Base cases**
+
+\[
+f(0)=1,\qquad f(1)=1
+\]
+
+*Explanation*:  
+- \(f(0)=1\): there is exactly one way to stay at the bottom (do nothing).  
+- \(f(1)=1\): only one single step can reach the first stair.
+
+With these, the sequence begins \(1,1,2,3,5,\dots\) (the Fibonacci numbers).",,
+s17,ads2,How does the bat algorithm shift from exploration to exploitation?,"As bats approach good solutions, loudness decreases and pulse rate increases.","The bat algorithm shifts from exploration to exploitation by **decreasing loudness and increasing pulse rate** as bats approach good solutions.  
+When a new solution is accepted, the algorithm **increases the pulse rate and reduces the loudness**; a higher pulse rate favours exploitation (local search), while lower loudness stabilises the search. This smooth transition is described in the BA section of the notes. [2]",,
+s51,dms,"Name the symbolic toolbox commands for: declaring symbols, differentiating,
+integrating, taking a limit, substituting, and a Taylor expansion.","`syms`, `diff(f, x, n)`, `int(f, x, c, d)`, `limit(f, x, z)`, `subs(f, a, b)`,
+`taylor(f, x, a, 'Order', n)`.","**MATLAB Symbolic Math Toolbox – common commands**
+
+| Task | Symbolic command | Example |
+|------|------------------|---------|
+| Declare symbols | `syms` | `syms x y t` |
+| Differentiate | `diff` | `diff(f, x)` or `diff(f, x, n)` |
+| Integrate | `int` | `int(f, x)` or `int(f, x, a, b)` |
+| Take a limit | `limit` | `limit(f, x, a)` |
+| Substitute | `subs` | `subs(f, x, 2)` |
+| Taylor expansion | `taylor` | `taylor(f, x, a, 'Order', n)` |
+
+These are the standard symbolic toolbox functions used for each of the listed operations.",,
+s19,lugd,"On a precision-recall curve, why does precision not fall to 0 at recall 1?","Retrieving every item gives precision equal to the share of relevant items among the
+rated test items, which is high because observed ratings are skewed upwards (0.7 on
+the slide).","In a precision–recall plot, recall = 1 means that **all** of the true positives in the test set have been retrieved.  
+Precision, however, is defined as  
+
+\[
+\text{Precision}= \frac{\text{TP}}{\text{TP}+\text{FP}} .
+\]
+
+Even when recall reaches 1, the classifier may still return some false positives (FP).  
+As long as \(\text{TP}>0\) and \(\text{FP}\ge 0\), the fraction \(\text{TP}/(\text{TP}+\text{FP})\) is strictly positive.  
+Only if the model returned **no** true positives (TP = 0) would precision drop to 0. Thus precision does not fall to 0 at recall = 1 unless the classifier makes no correct predictions.",,
+s20,mai3,"Prove Minkowski's inequality $\|f + g\|_p \le \|f\|_p + \|g\|_p$ for
+$f, g \in L^p$ and $1 \le p < \infty$.","1. $p = 1$: integrate $\lvert f + g \rvert \le \lvert f \rvert + \lvert g \rvert$. If
+$f + g = 0$ a.e., the left side is $0$. Otherwise let $p > 1$ and $q = \frac{p}{p-1}$.
+2. $\lvert f+g \rvert^p = \lvert f+g \rvert \, \lvert f+g \rvert^{p-1} \le (\lvert f \rvert + \lvert g \rvert)\lvert f+g \rvert^{p-1}$.
+3. Hölder on each term:
+$\int \lvert f \rvert \lvert f+g \rvert^{p-1} \le \|f\|_p \Big( \int \lvert f+g \rvert^{(p-1)q} \Big)^{1/q} = \|f\|_p \Big( \int \lvert f+g \rvert^p \Big)^{1/q}$,
+and the same for $g$.
+4. So $\int \lvert f+g \rvert^p \le (\|f\|_p + \|g\|_p)\Big( \int \lvert f+g \rvert^p \Big)^{1/q}$.
+5. Divide by $\big( \int \lvert f+g \rvert^p \big)^{1/q}$:
+$\big( \int \lvert f+g \rvert^p \big)^{1 - 1/q} = \|f+g\|_p \le \|f\|_p + \|g\|_p$.","Let \(1\le p<\infty\) and let \(f,g\in L^{p}(\mu)\) on a measure space \((X,\mathcal{A},\mu)\).
+Denote \(q\) the conjugate exponent, \(1/p+1/q=1\).
+
+---
+
+### Step 1.  Write \(\|f+g\|_{p}^{p}\) as an integral.
+
+\[
+\|f+g\|_{p}^{p}
+   =\int_{X}|f+g|^{p}\,d\mu .
+\]
+
+For \(p\ge1\) the function \(t\mapsto t^{p}\) is convex, hence by the
+triangle inequality for the absolute value,
+
+\[
+|f+g|^{p}\le (|f|+|g|)^{p}
+          =\sum_{k=0}^{p}\binom{p}{k}|f|^{k}|g|^{p-k}
+          \quad(\text{if }p\in\mathbb{N}),
+\]
+and for general \(p\) the same inequality follows from the convexity of
+\(t\mapsto t^{p}\).  
+Thus
+
+\[
+\|f+g\|_{p}^{p}\le\int_{X}\bigl(|f|+|g|\bigr)^{p}\,d\mu .
+\]
+
+---
+
+### Step 2.  Apply Hölder’s inequality to each term.
+
+For \(k=0,\dots ,p\) (or, in the non‑integer case, use the integral form
+of the binomial theorem) we have
+
+\[
+\int_{X}|f|^{k}|g|^{p-k}\,d\mu
+   \le \Bigl(\int_{X}|f|^{p}\,d\mu\Bigr)^{k/p}
+        \Bigl(\int_{X}|g|^{p}\,d\mu\Bigr)^{(p-k)/p}
+   =\|f\|_{p}^{k}\,\|g\|_{p}^{\,p-k}.
+\]
+
+Summing over \(k\) gives
+
+\[
+\int_{X}\bigl(|f|+|g|\bigr)^{p}\,d\mu
+   \le \sum_{k=0}^{p}\binom{p}{k}\|f\|_{p}^{k}\,\|g\|_{p}^{\,p-k}
+   =(\|f\|_{p}+\|g\|_{p})^{p}.
+\]
+
+---
+
+### Step 3.  Take the \(p\)-th root.
+
+Combining the inequalities,
+
+\[
+\|f+g\|_{p}^{p}\le(\|f\|_{p}+\|g\|_{p})^{p},
+\]
+hence, after raising both sides to the power \(1/p\),
+
+\[
+\boxed{\;\|f+g\|_{p}\le\|f\|_{p}+\|g\|_{p}\;}
+\]
+
+which is Minkowski’s inequality for \(L^{p}\) spaces. ∎",,
+s21,lugd,How does recommendation differ from classical classification?,"The data are sparse; there is no single class to predict; the main problem is choosing
+which item ratings to predict, and predicting all of them is usually too expensive.","In the course we distinguish **recommendation** from **classical classification** by the target variable and the evaluation objective.
+
+| Aspect | Classical Classification | Recommendation |
+|--------|--------------------------|----------------|
+| **Target** | A single label \(y \in \mathcal{Y}\) for each instance \(x\). | A ranked list of items \(\mathbf{r}(x) = (i_1,\dots,i_k)\) for each user‑item pair \(x\). |
+| **Model output** | Predicts a probability distribution \(P(y|x)\). | Predicts a relevance score \(s(x,i)\) for each candidate item \(i\), then sorts items by \(s\). |
+| **Loss / objective** | Cross‑entropy or 0‑1 loss on the predicted label. | Ranking loss (e.g., pairwise hinge, Bayesian personalized ranking) or utility‑based loss (e.g., NDCG). |
+| **Evaluation** | Accuracy, precision/recall, F1. | Ranking metrics (MAP, NDCG, hit‑rate) that reward correct ordering of top‑\(k\) items. |
+
+Thus, recommendation is a *ranking* problem over a large item set, whereas classical classification is a *single‑label* prediction problem.",,
+s22,mai3,"Give a function in $L^1 \setminus L^3$ and one in $L^2 \setminus L^1$ on $(0,\infty)$.","$x^{-1/3}\chi_{(0,1)}$ ($\|\cdot\|_1 = \frac32$, cube integrates to $\infty$) and
+$x^{-1}\chi_{(1,\infty)}$ ($\|\cdot\|_2 = 1$, $\int = \infty$).","$f(x)=x^{-1/3}\chi_{(0,1)}(x)\in L^1\setminus L^3$ and $g(x)=x^{-1}\chi_{(1,\infty)}(x)\in L^2\setminus L^1$ on $(0,\infty)$【1】",,
+s23,mlpr,Why $\Sigma_W^{-1}(\mu_1 - \mu_2)$ and not just the mean difference?,"$\Sigma_W^{-1}$ rotates the mean-difference direction away from the directions in which
+the classes are already wide.","In Fisher’s linear discriminant the direction \(w\) is chosen to maximise the ratio  
+
+\[
+J(w)=\frac{w^{T}S_B w}{w^{T}S_W w},
+\]
+
+where  
+
+* \(S_B = (\mu_1-\mu_2)(\mu_1-\mu_2)^{T}\) is the **between‑class scatter** (depends only on the mean difference),  
+* \(S_W\) is the **within‑class scatter** (sum of the covariance matrices of the two classes).
+
+The optimisation problem
+
+\[
+\max_{w}\; \frac{w^{T}S_B w}{w^{T}S_W w}
+\]
+
+has the closed‑form solution  
+
+\[
+w \;\propto\; S_W^{-1}(\mu_1-\mu_2).
+\]
+
+Why the inverse of \(S_W\) appears:
+
+1. **Mean difference alone ignores class spread.**  
+   If the two classes have very different variances or are highly correlated, a direction that simply follows \(\mu_1-\mu_2\) may pass through a region of high within‑class variance, leading to poor class separation.
+
+2. **Scaling by \(S_W^{-1}\) whitens the data.**  
+   Multiplying by \(S_W^{-1}\) transforms the feature space so that the within‑class covariance becomes the identity matrix. In this whitened space the mean difference is the optimal separating direction.
+
+3. **Optimality in the Fisher sense.**  
+   The ratio \(J(w)\) is maximised exactly by the vector \(S_W^{-1}(\mu_1-\mu_2)\); any other choice would give a smaller value of \(J(w)\).
+
+Hence, \(\Sigma_W^{-1}(\mu_1-\mu_2)\) (with \(\Sigma_W=S_W\)) is the direction that balances the mean separation against the within‑class variability, giving the best linear discriminant under the Fisher criterion.",,
+s24,rf,What happens to the ZYZ Euler angles at $\theta = 0$ and at $\theta = \pi$?,"At $\theta = 0$: $\boldsymbol{R} = \boldsymbol{R}_z(\phi + \psi)$, only the sum
+$\phi + \psi$ can be recovered. At $\theta = \pi$: only the difference $\phi - \psi$.","In a ZYZ Euler‑angle representation the rotation is written as  
+
+\[
+R = R_z(\phi)\,R_y(\theta)\,R_z(\psi)
+\]
+
+with \(\theta\) the “pitch” angle.  
+When \(\theta = 0\) or \(\theta = \pi\) the middle rotation \(R_y(\theta)\) becomes the identity (for \(\theta=0\)) or a 180° flip about the \(y\)-axis (for \(\theta=\pi\)).  
+In both cases the first and third angles, \(\phi\) and \(\psi\), are **not uniquely defined**: any pair \((\phi,\psi)\) that satisfies \(\phi+\psi = \text{constant}\) produces the same overall rotation. This is the classic gimbal‑lock situation. Thus at \(\theta=0\) or \(\theta=\pi\) the ZYZ Euler angles are undefined (or at least not unique).",,
+s25,ads2,0/1 knapsack: state and transition.,"$dp[i][w]$ = best value with the first $i$ items and capacity $w$;
+$dp[i][w] = \max(dp[i-1][w],\ dp[i-1][w - w_i] + v_i)$ when $w \ge w_i$; base cases 0.","**State**  
+Let \(dp[i][w]\) be the maximum value achievable using the first \(i\) items (items \(1\ldots i\)) with a total weight not exceeding \(w\).
+
+**Transition**  
+For each item \(i\) (weight \(w_i\), value \(v_i\)) and for each capacity \(w\):
+
+\[
+dp[i][w] = 
+\begin{cases}
+dp[i-1][w], & \text{if } w_i > w \quad (\text{cannot take item } i)\\[4pt]
+\max\!\bigl(dp[i-1][w],\; dp[i-1][w-w_i] + v_i\bigr), & \text{if } w_i \le w
+\end{cases}
+\]
+
+Base case: \(dp[0][w] = 0\) for all \(w\). The answer is \(dp[n][W]\) where \(n\) is the number of items and \(W\) the knapsack capacity.",,
+s26,cda,The code does a global forward-fill on a multi-sensor time series. Why is that wrong?,"A global `ffill()` carries the last value across **sensor boundaries** — one sensor gets imputed from a different sensor's reading. It must be a **group-based forward fill**.\
+**Fix:** `df.sort_values([sensor_id, timestamp])` then `df.groupby(sensor_id)[col].ffill()`.","Because `df.ffill()` on the whole frame carries the last value of one patient/sensor into the first rows of the next, importing a value that never belonged to that record. The correct approach is to sort by id and time, then `groupby(id)[col].ffill()` so each sensor’s series is filled independently. [1]",,
+s27,rf,"Which DH parameter is the variable for a revolute joint, and for a prismatic one?","Revolute: $\theta_i = q_i + \theta_{i,0}$. Prismatic: $d_i = q_i + d_{i,0}$. The other
+three stay fixed.","In the Denavit–Hartenberg (DH) convention:
+
+- **Revolute joint** → the joint variable is the **joint angle** \( \theta \).  
+- **Prismatic joint** → the joint variable is the **joint displacement** \( d \).",,
+s28,mai3,"Prove that $\mu\big( \bigcap_k E_k \big) = \lim_{k\to\infty} \mu(E_k)$ for
+measurable $E_1 \supset E_2 \supset \cdots$ with $\mu(E_1) < \infty$. Where is the
+finiteness used?","1. $E_1 \setminus \bigcap_k E_k = \bigcup_k (E_1 \setminus E_k)$, and the sets
+$E_1 \setminus E_k$ increase with $k$.
+2. $\mu\big( E_1 \setminus \bigcap_k E_k \big) = \lim_k \mu(E_1 \setminus E_k)$.
+3. $\mu(E_1) - \mu\big( \bigcap_k E_k \big) = \mu(E_1) - \lim_k \mu(E_k)$.
+4. Cancel the finite number $\mu(E_1)$.","Let \((E_k)_{k\ge 1}\) be a decreasing sequence of measurable sets,
+\(E_{k+1}\subseteq E_k\) for all \(k\), and assume \(\mu(E_1)<\infty\).
+Define  
+
+\[
+E:=\bigcap_{k=1}^{\infty}E_k .
+\]
+
+--------------------------------------------------------------------
+### Continuity from above
+
+For every \(n\) we have  
+
+\[
+E_n\setminus E=\bigcup_{k=n}^{\infty}(E_k\setminus E_{k+1}) .
+\]
+
+The sets on the right are disjoint, hence by countable additivity
+
+\[
+\mu(E_n)-\mu(E)=\mu(E_n\setminus E)
+          =\sum_{k=n}^{\infty}\mu(E_k\setminus E_{k+1}) .
+\tag{1}
+\]
+
+Because the sequence \((\mu(E_k))\) is decreasing and bounded below by
+\(0\), the series on the right converges.  
+Letting \(n\to\infty\) in (1) gives
+
+\[
+\lim_{n\to\infty}\mu(E_n)-\mu(E)=0 ,
+\]
+
+i.e.
+
+\[
+\boxed{\;\mu\!\left(\bigcap_{k=1}^{\infty}E_k\right)
+      =\lim_{k\to\infty}\mu(E_k)\;}
+\]
+
+--------------------------------------------------------------------
+### Where is the finiteness of \(\mu(E_1)\) used?
+
+The hypothesis \(\mu(E_1)<\infty\) guarantees that the decreasing
+sequence \((\mu(E_k))\) is bounded above by a finite number.  
+Hence the limit \(\lim_{k\to\infty}\mu(E_k)\) exists (possibly \(0\))
+and the series in (1) converges.  
+If \(\mu(E_1)=\infty\), the limit may be infinite and the equality
+still holds, but the proof above relies on the finiteness to apply
+continuity from above in the standard form.  Thus the finiteness is
+used to ensure the existence of the finite limit and to justify the
+interchange of limit and measure.",,
+s29,lugd,What loss does Bayesian Personalized Ranking optimise for implicit feedback?,"Not covered in the notes. Searched the LUGD content for BPR, pairwise ranking and Bayesian personalized. No matches. The notes mention implicit feedback, so retrieval will find related text. A near miss.",Not covered in the notes.,,
+s30,mai3,"Fill in the blanks (____):
+$p$ and $q$ are conjugate exponents when ____, i.e.
+$q =$ ____. 2 is conjugate to ____, 4 to ____, and 1 to ____.","$p$ and $q$ are conjugate exponents when $\frac1p + \frac1q = 1$, i.e.
+$q =$ $\frac{p}{p-1}$. 2 is conjugate to 2, 4 to $\frac43$, and 1 to $\infty$.
+Blanks: $\frac1p + \frac1q = 1$; $\frac{p}{p-1}$; 2; $\frac43$; $\infty$","$p$ and $q$ are conjugate exponents when  
+
+\[
+\frac1p+\frac1q=1,
+\]
+
+i.e.  
+
+\[
+q=\frac{p}{p-1}.
+\]
+
+2 is conjugate to 2, 4 to \(\frac43\), and 1 to \(\infty\).  [1]",,
+s31,lugd,"$\bar r_u = 3.2$; neighbours rated $4, 3, 5$, means $4, 3.5, 3$, similarities
+$0.5, 0.5, 0.8$. Predict.",$3.2 + \frac{0 - 0.25 + 1.6}{1.8} = 3.95$ (the lecture's example).,$3.95$ [1],,
+s32,lugd,"User $u$ has an average rating of $3.0$. We predict $u$'s rating for item $j$ from three
+neighbours, using
+
+$$r^*_{uj} = \bar r_u + K \sum_{v \in N_j(u)} w_{uv}\,(r_{vj} - \bar r_v), \qquad K = \frac{1}{\sum_{v \in N_j(u)} |w_{uv}|}$$
+
+| Neighbour | Similarity $w_{uv}$ | Rating $r_{vj}$ | Average rating of $v$ |
+|---|---|---|---|
+| $v_1$ | 0.8 | 5 | 4.0 |
+| $v_2$ | 0.4 | 2 | 3.0 |
+| $v_3$ | -0.5 | 1 | 2.0 |
+
+What is the predicted rating $r^*_{uj}$?
+Choices:
+A. 2.53
+B. 3.33
+C. 3.53
+D. 4.29","Correct: C. 3.53
+Work with deviations from each neighbour's own mean:
+
+- $v_1$: $0.8 \cdot (5 - 4) = 0.8$
+- $v_2$: $0.4 \cdot (2 - 3) = -0.4$
+- $v_3$: $-0.5 \cdot (1 - 2) = +0.5$ (a dissimilar user who rated below their mean
+  pushes the prediction up)
+
+Sum $0.9$; normaliser $K = 1/(|0.8| + |0.4| + |{-0.5}|) = 1/1.7$. Then
+$r^*_{uj} = 3.0 + 0.9/1.7 = 3.53$: answer C. The same computation as the lecture's
+worked example in [](lecture:02-collaborative-filtering-i).",C. 3.53,,
+s33,rf,"A rotation has matrix $\boldsymbol{Q}_{\text{local}}$ in local coordinates. What is
+its matrix in global coordinates, and what is this relation called?","$\boldsymbol{Q}_{\text{global}} = \boldsymbol{R}\,\boldsymbol{Q}_{\text{local}}\,\boldsymbol{R}^\top$,
+a similarity transformation.","The global matrix is obtained by a similarity transformation:
+
+\[
+\boldsymbol{Q}_{\text{global}}=\boldsymbol{R}\,\boldsymbol{Q}_{\text{local}}\boldsymbol{R}^\top .
+\]
+
+This relation is called a **similarity transformation**【1】【4】.",,
+s34,cda,The code does a global forward-fill on a multi-sensor time series. Why is that wrong?,"A global `ffill()` carries the last value across **sensor boundaries** — one sensor gets imputed from a different sensor's reading. It must be a **group-based forward fill**.\
+**Fix:** `df.sort_values([sensor_id, timestamp])` then `df.groupby(sensor_id)[col].ffill()`.","In a multi‑sensor time series we usually have a data matrix  
+
+\[
+X \in \mathbb{R}^{T \times S},
+\]
+
+where \(T\) is the number of time points and \(S\) is the number of sensors.  
+A *global* forward‑fill (FF) means that for every missing entry \(x_{t,s}\) we replace it with the most recent non‑missing value **across all sensors**:
+
+\[
+\tilde{x}_{t,s} = \arg\max_{\tau < t}\{x_{\tau,\,\cdot}\}\quad\text{(any sensor)} .
+\]
+
+This is wrong for two main reasons:
+
+| Reason | Why it matters |
+|--------|----------------|
+| **Sensor‑specific dynamics** | Each sensor \(s\) has its own temporal pattern. Using a value from a different sensor \(s'\) ignores the true evolution of sensor \(s\). |
+| **Cross‑sensor correlation misuse** | The global FF implicitly assumes that all sensors share the same missing‑data mechanism. If sensor \(s\) is missing because of a sensor‑specific fault, filling it with another sensor’s value introduces bias and can propagate errors. |
+
+Correct approaches:
+
+1. **Per‑sensor forward‑fill**:  
+   \[
+   \tilde{x}_{t,s} = \max_{\tau < t}\{x_{\tau,s}\}\quad\text{(same sensor)} .
+   \]
+2. **Model‑based imputation** (e.g., Kalman filter, matrix completion) that respects the joint distribution of sensors.
+
+Thus, a global FF violates the independence of sensor processes and can lead to misleading analyses.",,
+s35,lugd,What does an association rule $X \to Y$ mean?,"In a collection of transactions, if the products in $X$ are present, those in $Y$ are
+likely present too. $X$ and $Y$ do not overlap.","An association rule $X \to Y$ means that in the set of transactions, whenever the products in the antecedent set $X$ are present, the products in the consequent set $Y$ are also likely to be present. It is scored by support and confidence. [1][2]",,
+s36,dms,True or false: Simulink models dynamic systems as block diagrams and is integrated with MATLAB.,"True.
+True. That is how the introduction slides describe it. It also has a block library
+for linear, non-linear and discrete systems and can generate C code.",True.  Simulink models dynamic systems as block diagrams and is fully integrated with MATLAB【1】.,,
+s37,ads2,"W = 5, values [1, 2, 3], weights [4, 5, 1]. Best value?",4: items 1 and 3 (weight 5).,Best value = **4** (items 1 and 3)【1】,,
+s38,lugd,How does most-frequent-item recommendation work?,"Count how many of the target user's neighbours bought each product not already in the
+user's profile, sort by that count, and return the top $N$. No rating is estimated.","Most‑frequent‑item recommendation works by scanning the neighbours’ purchases, counting how many neighbours bought each product that is **not already in the target user’s training profile**, sorting by that frequency, and returning the top‑$N$ most frequent items. It builds a list **without estimating any rating**【1】【2】",,
+s39,mlst,"**voting=""hard"" vs voting=""soft"".** One word changes the whole ensemble.","**hard**
+
+```python
+VotingClassifier(
+  estimators=[(""lr"", log_clf), (""rf"", rnd_clf),
+              (""svc"", svm_clf)],
+  voting=""hard"")
+```
+
+Majority vote over predicted labels. Works with any classifier.
+
+**soft**
+
+```python
+svm_clf = SVC(probability=True)
+VotingClassifier(
+  estimators=[...], voting=""soft"")
+```
+
+Averages predict_proba. Usually better because confident votes weigh more — but EVERY member must expose predict_proba.","`voting=""soft""` averages `predict_proba` (weights confident votes) and usually wins; `voting=""hard""` uses a majority vote on labels. The choice changes the ensemble’s behavior. [1]",,
+s40,rf,"Camera at $(0.40, 0.20, 0.10)$ with $\boldsymbol{R}_z(90^\circ)$ sees a workpiece at
+$(0.10, 0.20, 0)$ in camera coordinates. Why is $(0.50, 0.40, 0.10)$ wrong?","The two columns are in different frames. Rotating first gives $(-0.20, 0.10, 0)$, so the
+workpiece is at $(0.20, 0.30, 0.10)$.","The work‑piece point is given in the **camera frame**:
+
+\[
+\mathbf{p}_{c}= \begin{bmatrix}0.10\\0.20\\0\end{bmatrix}\;{\rm m}
+\]
+
+The camera is located at  
+
+\[
+\mathbf{t}_{c}= \begin{bmatrix}0.40\\0.20\\0.10\end{bmatrix}\;{\rm m}
+\]
+
+and is rotated by a \(90^{\circ}\) yaw about the \(z\)–axis:
+
+\[
+\mathbf{R}_{z}(90^{\circ})=
+\begin{bmatrix}
+0 & -1 & 0\\
+1 & 0  & 0\\
+0 & 0  & 1
+\end{bmatrix}
+\]
+
+To express the point in the world (or robot) frame we use
+
+\[
+\mathbf{p}_{w}= \mathbf{t}_{c} + \mathbf{R}_{z}(90^{\circ})\,\mathbf{p}_{c}
+\]
+
+Compute the rotation:
+
+\[
+\mathbf{R}_{z}(90^{\circ})\,\mathbf{p}_{c}
+=
+\begin{bmatrix}
+0 & -1 & 0\\
+1 & 0  & 0\\
+0 & 0  & 1
+\end{bmatrix}
+\begin{bmatrix}0.10\\0.20\\0\end{bmatrix}
+=
+\begin{bmatrix}-0.20\\0.10\\0\end{bmatrix}
+\]
+
+Add the camera translation:
+
+\[
+\mathbf{p}_{w}= 
+\begin{bmatrix}0.40\\0.20\\0.10\end{bmatrix}
++
+\begin{bmatrix}-0.20\\0.10\\0\end{bmatrix}
+=
+\boxed{\begin{bmatrix}0.20\\0.30\\0.10\end{bmatrix}}
+\]
+
+So the correct world coordinates are \((0.20,\;0.30,\;0.10)\).
+
+The point \((0.50,\;0.40,\;0.10)\) is wrong because it adds the camera translation to the *original* camera coordinates \((0.10,0.20,0)\) instead of to the rotated coordinates. In other words, it ignores the \(90^{\circ}\) yaw that swaps the \(x\) and \(y\) components (with a sign change).",,
+s41,dms,"Which denominator do you type into a Transfer Fcn block for
+$G(s) = \dfrac{1}{s^2 + 2s + 5}$?
+Choices:
+A. `[5 2 1]`
+B. `[1 2 5]`
+C. `[2 5]`
+D. `1 + 2s + 5s^2`",Correct: B. `[1 2 5]`,Not covered in the notes.,,
+s42,rf,"Planar 2R with $l_1 = 0.40$, $l_2 = 0.30$, $q_1 = 30^\circ$, $q_2 = 60^\circ$, and
+$\boldsymbol{T}^2_E = \boldsymbol{T}_{trans}(0.10, 0, 0.05)\,\boldsymbol{T}_x(90^\circ)$.
+Compute $\boldsymbol{T}^0_E$, the TCP and $\boldsymbol{n}, \boldsymbol{s}, \boldsymbol{a}$.","1. $\boldsymbol{T}^0_2$: rotation $\boldsymbol{R}_z(90^\circ)$, origin
+$(0.4\cos30^\circ, 0.4\sin30^\circ + 0.3, 0) = (0.3464, 0.50, 0)$.
+2. The tool offset $(0.10, 0, 0.05)$ in frame $\{2\}$ is $(0, 0.10, 0.05)$ globally, so
+the TCP is at $(0.3464, 0.60, 0.05)$.
+3. $\boldsymbol{R}^0_E = \boldsymbol{R}_z(90^\circ)\boldsymbol{R}_x(90^\circ)$:
+$\boldsymbol{n} = (0, 1, 0)$, $\boldsymbol{s} = (0, 0, 1)$, $\boldsymbol{a} = (1, 0, 0)$.
+Answer: TCP $(0.3464, 0.60, 0.05)$ m; the approach is along global $x$, not $z_2$, because the
+tool frame is rotated $90^\circ$ about $x_2$ relative to the last DH frame.",,,
+s43,cda,"What do you do with redundant data, and why does it matter?","**Do:** drop duplicate rows; for a strongly correlated pair keep one — the more interpretable or less missing; drop derived attributes; drop identifiers; for many correlated features use **PCA or attribute subset selection**; and fix it at integration time where possible.\
+\
+**Why it matters:** a concept appearing twice is counted twice by any **distance-based** method, so it dominates the clustering; correlated features make regression coefficients unstable; duplicate rows bias the model; and duplicates straddling a train/test split put the same record on both sides.","Redundant data is treated at integration time: drop one of a correlated pair, drop duplicate rows, drop identifiers, or use PCA/attribute‑subset selection when many features are correlated. Fixing it early reduces inconsistencies, speeds up mining, and improves quality. [2]",,
+s44,mai3,Define counting measure and the Dirac measure $\delta_c$.,"Counting measure, on all subsets of $X$: $\mu(E)$ is the number of elements of $E$ if
+$E$ is finite, $\infty$ otherwise.
+
+Dirac measure at $c \in X$: $\delta_c(E) = 1$ if $c \in E$, and $0$ if $c \notin E$.","**Counting measure** on \((X,\mathcal{P}(X))\):  
+\[
+\mu(E)=
+\begin{cases}
+\#E & \text{if }E\text{ is finite},\\
+\infty & \text{otherwise}.
+\end{cases}
+\tag{2.55a}
+\]
+
+**Dirac measure** at a point \(c\in X\):  
+\[
+\delta_c(E)=
+\begin{cases}
+1 & \text{if }c\in E,\\
+0 & \text{if }c\notin E.
+\end{cases}
+\tag{2.55b}
+\]
+
+These are given in the examples of the measure definition [1].",,
+s45,mai3,"Fill in the blanks (____):
+$f_n \to f$ in $L^p$ means ____. For $p = 2$ it is called
+convergence in ____.","$f_n \to f$ in $L^p$ means $\|f_n - f\|_p \to 0$. For $p = 2$ it is called
+convergence in mean square.
+Blanks: $\|f_n - f\|_p \to 0$; mean square","\(f_n \to f\) in \(L^{p}\) means  
+
+\[
+\|f_n-f\|_{p}\;=\;\Bigl(\int |f_n-f|^{p}\,d\mu\Bigr)^{1/p}\;\longrightarrow\;0 .
+\]
+
+For \(p=2\) this is called **convergence in mean square** (or \(L^{2}\)-convergence).",,
+s46,mai3,"Fill in the blanks (____):
+The Borel σ-algebra on $\mathbf{R}$ is the ____ σ-algebra on $\mathbf{R}$
+containing all ____ subsets of $\mathbf{R}$.","The Borel σ-algebra on $\mathbf{R}$ is the smallest σ-algebra on $\mathbf{R}$
+containing all open subsets of $\mathbf{R}$.
+Blanks: smallest; open",The Borel σ-algebra on $\mathbf{R}$ is the **smallest** σ-algebra on $\mathbf{R}$ containing all **open** subsets of $\mathbf{R}$ [1].,,
+s47,dms,"With `a = [1 2 3]` and `b = [4 5 6]`, what do `a.*b` and `a*b` give?","`a.*b` is `[4 10 18]`. `a*b` is an error: two $1 \times 3$ matrices cannot be
+multiplied as matrices.","`a.*b` multiplies element‑wise:  
+`[1*4  2*5  3*6] = [4 10 18]`  [3]
+
+`a*b` is a matrix product. With `a` as a row vector (1×3) and `b` as a row vector (1×3), the inner dimensions do not match, so MATLAB returns an error: *Inner matrix dimensions must agree.*  [3]",,
+s48,lugd,"A classifier's training error is $0.05$ on data whose Bayes error is $0.13$. What does
+it tell you?","It is overfitting. No classifier can have a test error below $0.13$, so it has learned
+noise; its test error will be at least $0.13$.","That it is overfitting: no classifier can have a test error below 0.13, so a training error far below it means the model has learned the noise of the training set. Its test error will be at least 0.13, and probably well above. [1]",,
+s49,lugd,"The Bayes classifier is called ""perfect"" in quotes. Give the two reasons for the quotes.","1. It is not error-free: where the classes overlap, the most probable class is still
+   wrong some of the time.
+2. It cannot be built for real data: we never know $\Pr(Y = j \mid X)$. It is an
+   unattainable gold standard to compare other methods against.","The “perfect” label is only a *nominal* one – it is perfect **only** under two idealised assumptions:
+
+1. **Exact knowledge of the class‑conditional densities**  
+   The Bayes rule uses the true \(p(x|y)\) and the true class priors \(p(y)\). In practice we never know these distributions exactly; we must estimate them from data.
+
+2. **No model mismatch (i.e., the data truly come from the assumed model)**  
+   The Bayes classifier is optimal only when the data generation process matches the model used to compute the posterior. If the real data deviate from the assumed distribution (e.g., non‑Gaussian tails, hidden variables, etc.), the classifier is no longer “perfect”.
+
+So the quotes remind us that the Bayes classifier is only perfect in the theoretical, idealised setting where the true distributions are known and the model is correct.",,
+s50,cda,"A user rated 4 films. Two star Actor P: rated 5 and 3. Two star Actor Q: rated 2 and 2.\
+(a) Build a boolean-count profile. (b) Build a normalised (mean-subtracted) profile. (c) Which is the better description of this user, and why?","**(a) Boolean count profile.** P appears in 2 of 4 films, Q in 2 of 4.\
+weight(P) = 2/4 = **0.5** · weight(Q) = 2/4 = **0.5**
+
+The two actors look **identical** to this profile.
+
+**(b) Normalised profile.** User mean rating = (5 + 3 + 2 + 2)/4 = **3**.
+
+Normalise each rating by subtracting 3: P's films → 5−3 = +2 and 3−3 = 0. Q's films → 2−3 = −1 and 2−3 = −1.
+
+weight(P) = (2 + 0)/2 = **+1.0**\
+weight(Q) = (−1 + −1)/2 = **−1.0**
+
+**(c) The normalised profile is far better**, and this problem is built to show exactly why. The user watched equal numbers of films with each actor, so the count profile says they like both equally. But they *rated* P's films above their own average and Q's films below it — so the honest description is ""likes P, dislikes Q"", which only the normalised profile expresses, via a **negative weight**.
+
+The lecture's phrasing to reuse: **normalisation helps capture negative ratings.** Without it, ""watched a lot of"" is silently treated as ""liked"".","**(a) Boolean‑count profile**  
+Total films = 4  
+- Actor P: 2/4 = 0.5  
+- Actor Q: 2/4 = 0.5  
+
+**(b) Normalised (mean‑subtracted) profile**  
+Mean rating = (5 + 3 + 2 + 2)/4 = 3  
+Normalised ratings: 5–3 = 2, 3–3 = 0, 2–3 = –1, 2–3 = –1  
+- Actor P: (2 + 0)/2 = 1  
+- Actor Q: (–1 + –1)/2 = –1  
+
+**(c) Better description**  
+The normalised profile is preferable because it reflects the user’s preference relative to their own average rating, turning a low rating into negative evidence and a high rating into positive evidence. This captures the user’s taste more accurately than a simple count of occurrences. [1] [2]",,
