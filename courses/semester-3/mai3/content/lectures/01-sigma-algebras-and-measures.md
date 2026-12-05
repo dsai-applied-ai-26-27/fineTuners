@@ -608,4 +608,3 @@ $\mu(\bigcup_k E_k) = \sum_k \mu(E_k)$ for every **disjoint** sequence in $\math
 - Practice: [](problems:sigma-algebras-and-measures), five problems from last year's
   measure theory homework that need only this lecture.
 - Formulas to know cold: the measure section of [the sheet](formulas).
-- The shape of the semester: [](guide:course-map).

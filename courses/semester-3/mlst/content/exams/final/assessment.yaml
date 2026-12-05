@@ -4,36 +4,35 @@ kind: final
 format: |-
   Half theory, half code.
 
-  **Section A** is theory, answered in writing. The previous year's paper had five "explain"
-  questions, (a) to (e). **Section B** is code on paper. Its question 1 mixes reading a
-  dataset, writing a small function and explaining a given snippet; its question 2 asks for
-  scikit-learn and Keras code written from a verbal specification.
+  **Section A** is theory, answered in writing: "explain" questions, (a) to (e) on practice
+  paper A. **Section B** is code on paper. Its question 1 mixes reading a dataset, writing a
+  small function and explaining a given snippet; its question 2 asks for scikit-learn and
+  Keras code written from a verbal specification.
 
-  Point values and the time allowed are not known: the one real paper was reported by a
-  student, not copied from the sheet.
+  Point values and the time allowed are not known.
 
 weights:
   - topic: sequences
     weight: 5
     note: |-
-      The last code question on all three papers is a Keras sequence model: three SimpleRNN
-      layers with BatchNormalization (previous year's paper, 2d), Conv1D + GRU (sample 1,
-      2d), WaveNet (sample 2, 2c).
+      The last code question of all three practice papers is a Keras sequence model: three
+      SimpleRNN layers with BatchNormalization (paper A, 2d), Conv1D + GRU (sample 1, 2d),
+      WaveNet (sample 2, 2c).
   - topic: ensembles
     weight: 5
     note: |-
-      On all three papers: bagging (previous year's paper, 2a), soft voting (sample 1, 2a),
+      On all three practice papers: bagging (paper A, 2a), soft voting (sample 1, 2a),
       gradient boosting with early stopping (sample 2, 2b). Also a Section A candidate.
   - topic: svm
     weight: 4
     note: |-
-      Two questions on the real paper: the hard-margin SVM and its dual in Section A (d),
-      and a linear SVM regressor in 2b.
+      Two questions on paper A: the hard-margin SVM and its dual in Section A (d), and a
+      linear SVM regressor in 2b.
   - topic: evaluation
     weight: 4
     note: |-
-      Thresholding in Section A (e) and the StratifiedKFold loop to explain in 1c of the
-      real paper; cross-validated confusion matrix in sample 2, 1c.
+      Thresholding in Section A (e) and the StratifiedKFold loop to explain in 1c of paper A;
+      cross-validated confusion matrix in sample 2, 1c.
   - topic: linear
     weight: 4
     note: |-
@@ -43,17 +42,17 @@ weights:
     weight: 4
     note: |-
       Encoding of categorical variables in Section A (a); the ColumnTransformer pipeline in
-      sample 1, 1b; grid search in sample 1, 2c. Scaling is inside 2b of the real paper.
+      sample 1, 1b; grid search in sample 1, 2c. Scaling is inside 2b of paper A.
   - topic: framing
     weight: 3
     note: |-
-      Question 1 opens here on the real paper: the four pandas calls (1a) and a split
-      function (1b). StratifiedShuffleSplit in sample 1, 1a.
+      Question 1 of paper A opens here: the four pandas calls (1a) and a split function
+      (1b). StratifiedShuffleSplit in sample 1, 1a.
   - topic: regularization
     weight: 3
     note: |-
-      Not on the real paper. The early-stopping loop to explain in sample 1, 1c; Ridge,
-      Lasso and ElasticNet in sample 2, 1a.
+      The early-stopping loop to explain in sample 1, 1c; Ridge, Lasso and ElasticNet in
+      sample 2, 1a.
   - topic: classifiers
     weight: 3
     note: |-
@@ -62,7 +61,7 @@ weights:
   - topic: dimred
     weight: 2
     note: |-
-      One task: PCA keeping 95% of the variance in 2c of the real paper.
+      One task: PCA keeping 95% of the variance in 2c of paper A.
   - topic: nlp
     weight: 2
     note: |-
@@ -96,10 +95,10 @@ plan:
           links: ["deck:skeletons"]
     - label: Block 2
       minutes: 18
-      title: The previous year's Section B
+      title: The Section B tasks of practice paper A
       why: |-
-        The exact tasks of the one real paper there is. Its shapes come back with different
-        models.
+        Seven tasks that cover the typical Section B shapes; the same shapes come back with
+        different models.
       tasks:
         - tag: Cards
           text: |-
@@ -115,12 +114,12 @@ plan:
       title: 'Section A: the explain questions'
       why: |-
         Bullet answers: say the words in bold and you have the marks. The five marked key
-        were on the real paper; the other seven are the kit's picks for what could replace
-        them.
+        are the core topics; the other seven are the kit's picks for what else could be
+        asked.
       tasks:
         - tag: Cards
           text: |-
-            The five from the real paper first, then the rest.
+            The five key cards first, then the rest.
           links: ["deck:section-a?filter=key", "deck:section-a"]
     - label: Block 4
       minutes: 22
@@ -191,7 +190,7 @@ predictions:
       Build a Keras sequence model from a verbal specification: which layers, how many
       units, `return_sequences`, a `TimeDistributed(Dense(10))` output, then compile and fit.
     why: |-
-      The last code question on all three papers (previous year's paper 2d, sample 1 2d,
+      The last code question of all three practice papers (paper A 2d, sample 1 2d,
       sample 2 2c), each time with a different architecture.
     likelihood: high
     refs: ["card:lastb-2d", "card:task-09", "card:task-10", "guide:11-sequences"]
@@ -200,7 +199,7 @@ predictions:
       number of trees and sample size, a soft voting classifier, or gradient boosting with
       early stopping.
     why: |-
-      One on each paper: bagging (previous year's paper 2a), soft voting (sample 1 2a),
+      One on each practice paper: bagging (paper A 2a), soft voting (sample 1 2a),
       gradient boosting with `staged_predict` (sample 2 2b).
     likelihood: high
     refs: ["card:lastb-2a", "card:task-07", "card:task-08", "guide:09-ensembles"]
@@ -209,33 +208,31 @@ predictions:
       cross-validation loop, the early-stopping loop around SGDRegressor, or a manual SGD
       loop with a learning schedule.
     why: |-
-      Question 1 has an "explain the code" part on every paper: 1c on the real paper and on
-      sample 1, 1b on sample 2.
+      Question 1 has an "explain the code" part on every practice paper: 1c on paper A and
+      on sample 1, 1b on sample 2.
     likelihood: high
     refs: ["card:lastb-1c", "card:task-05", "card:arg-03", "problems:lab-drills#drill-01"]
   - q: |-
-      Section A: explain a concept in a structured written answer. On the real paper:
-      encoding categorical variables, ERM, Gower distance, the hard-margin SVM and its dual,
+      Section A: explain a concept in a structured written answer, such as encoding
+      categorical variables, ERM, Gower distance, the hard-margin SVM and its dual, or
       score-based and probabilistic classifiers with thresholding.
     why: |-
-      All five Section A questions of the real paper were of this kind. Whether the same
-      five return is not known.
+      Section A of practice paper A is five questions of this kind.
     likelihood: high
     refs: ["deck:section-a?filter=key", "paper:final/past-2024-25"]
   - q: |-
       An end-to-end task on a named dataset: split, scale, fit a stated model, print one
       metric on the test set.
     why: |-
-      2b and 2c of the real paper (California Housing with a linear SVM regressor, MNIST
+      2b and 2c of practice paper A (California Housing with a linear SVM regressor, MNIST
       with PCA and a random forest).
     likelihood: medium
     refs: ["card:skel-07", "card:lastb-2b", "card:lastb-2c"]
   - q: |-
-      Section A on a topic the real paper did not ask: bias and variance, resampling,
-      ensembles, the kernel trick, generative against discriminant models, decision trees,
-      k-NN.
+      Section A on another topic: bias and variance, resampling, ensembles, the kernel
+      trick, generative against discriminant models, decision trees, k-NN.
     why: |-
-      The kit prepared these seven as the likely replacements. There is no paper showing
-      them, so this is a guess with reasons, not evidence.
+      The kit prepared these seven as further likely topics. This is a guess with reasons,
+      not evidence.
     likelihood: medium
     refs: ["deck:section-a"]

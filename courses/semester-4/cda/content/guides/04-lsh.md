@@ -2,11 +2,11 @@
 title: 'Similarity, MinHash, LSH'
 number: 4
 topics: [lsh]
-summary: 'Lectures 4–5. On neither past paper: read last.'
+summary: 'Lectures 4–5. Lower priority: read last.'
 ---
 
 :::warning
-This appears on **neither** final paper; it was most likely examined at the midterm. Kept here for completeness and because Jaccard turns up inside the recommender question. Read it once; don't drill it.
+This is on **neither** practice paper; it looks like midterm material. Kept here for completeness and because Jaccard turns up inside the recommender question. Read it once; don't drill it.
 :::
 
 ```text

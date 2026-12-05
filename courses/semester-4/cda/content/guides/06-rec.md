@@ -2,7 +2,7 @@
 title: 'Recommender systems'
 number: 6
 topics: [rec]
-summary: 'Lecture 7. Carries marks on both past papers.'
+summary: 'Lecture 7. A high-priority topic.'
 ---
 
 Formally: X customers, S items, a utility function **u : X × S → R** mapping pairs to ratings. The utility matrix is **sparse** — most people have rated almost nothing — and that sparsity is what every method is fighting.
@@ -64,7 +64,7 @@ rₓᵢ = Σ_(y∈N) s_(xy) · r_(yi) / Σ_(y∈N) s_(xy)
 **Item-item usually beats user-user in practice** — the lecture's reason: *items are simpler, users are complex and have multiple tastes.* A film is reliably one thing; a person is several.
 :::
 
-### Pros and cons — the table both papers want
+### Pros and cons — the table to know
 
 |   | Content-based | Collaborative filtering |
 |---|---|---|

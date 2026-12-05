@@ -2,7 +2,7 @@
 title: 'Clustering — k-means, BFR, CURE'
 number: 5
 topics: [clustering]
-summary: 'Lecture 6. Carries marks on both past papers.'
+summary: 'Lecture 6. A high-priority topic.'
 ---
 
 Three algorithms in one family. **k-means** is the base; **BFR** extends it to data too big for memory; **CURE** extends it to clusters that aren't blobs. The exam asks you to place them against each other, so learn the *differences*, not three separate descriptions.

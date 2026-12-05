@@ -23,7 +23,7 @@ cards:
       \
       Precision–recall AUC is the right curve for imbalanced data; ROC is for balanced data.
     note: |-
-      That 'requires domain knowledge' clause is straight out of the 26.8 answer key, and it is worth writing: it shows you know the metric choice is a cost decision, not a default.
+      That 'requires domain knowledge' clause is from the answer key of practice paper B, and it is worth writing: it shows you know the metric choice is a cost decision, not a default.
 
   - id: 'db03'
     hy: true
@@ -62,7 +62,7 @@ cards:
     a: |-
       A **temporal split**: train on the earliest period, validate on the next, test on the most recent. A random split lets the model train on the future and predict the past, which cannot happen in deployment, so the score is meaningless.
     note: |-
-      Lecture 10 shows exactly this as 'temporal division', beside the ordinary class-preserving split. Note the distinction from Q8's other split error: **grouped** data needs a group split, **temporal** data needs a temporal split. Naming the wrong one costs you the mark.
+      Lecture 10 shows exactly this as 'temporal division', beside the ordinary class-preserving split. Note the distinction from the other split error in the debugging question: **grouped** data needs a group split, **temporal** data needs a temporal split. Naming the wrong one costs you the mark.
 
   - id: 'db07'
     hy: true
@@ -72,7 +72,7 @@ cards:
       **No.** Here missingness is not noise — the feature represents a **rare but meaningful event**, and rarity is exactly why it is mostly empty. Dropping it discards the signal you most want.\
       **Fix:** treat 'missing' as its own category — fill with a sentinel or add an explicit `was_missing` indicator — rather than deleting the column.
     note: |-
-      Straight from the 26.8 answer key. The general principle: before dropping anything for missingness, ask whether the **pattern of missingness itself carries information**.
+      From the answer key of practice paper B. The general principle: before dropping anything for missingness, ask whether the **pattern of missingness itself carries information**.
 
   - id: 'db08'
     hy: true
@@ -125,7 +125,7 @@ cards:
   - id: 'db12'
     hy: true
     q: |-
-      How many errors should you write down in Q8, and how should you phrase the ones you're unsure about?
+      How many errors should you write down in the debugging question, and how should you phrase the ones you're unsure about?
     a: |-
       There are typically **one, two or three intended issues**. **−0.2 per incorrect error detection.**\
       \

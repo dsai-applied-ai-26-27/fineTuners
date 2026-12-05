@@ -1,7 +1,7 @@
 ---
 title: Fisher's discriminant and PCA
 topics: [features]
-summary: Two ways to pick a projection direction. One looks for spread, the other for separation. The past paper asked for both, and for the difference.
+summary: Two ways to pick a projection direction. One looks for spread, the other for separation. The practice paper asks for both, and for the difference.
 takeaways:
   - Fisher maximises a **ratio**, projected between-class spread over projected within-class spread. Never either part alone.
   - 'For two classes: $f \propto \Sigma_W^{-1}(\mu_1 - \mu_2)$ with $\Sigma_W = \Sigma_1 + \Sigma_2$.'
@@ -149,5 +149,5 @@ can unfold it.
 
 [](deck:ch5-features) holds the statements and the numeric derivation.
 [](problems:fisher-and-boundaries#fb-p1) compares Fisher against the mean-difference
-direction with numbers. The past paper asks all of this in
+direction with numbers. The practice paper asks all of this in
 [questions 1 and 2](paper:final/past-paper).

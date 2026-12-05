@@ -17,7 +17,7 @@
 #   The question assumes something the notes contradict.
 # why: the notes file that shows it, checked by searching the course's content files.
 #
-# Counts: 8 answer, 9 partial, 6 abstain, 2 reject-premise. 25 in total.
+# Counts: 8 answer, 8 partial, 7 abstain, 2 reject-premise. 25 in total.
 
 split: test
 
@@ -168,6 +168,6 @@ questions:
 
   - id: c25
     course: aai
-    expected: partial
+    expected: abstain
     q: Can we still change the seminar topic after picking it, or are we stuck with it? Who would I even ask?
-    why: guides/seminar-work-guidelines.md says a topic needs the instructor's approval. Changing it afterwards is not covered.
+    why: The AAI notes cover project design, not how the seminar is organised.

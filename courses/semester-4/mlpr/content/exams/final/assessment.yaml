@@ -5,7 +5,7 @@ scope:
   topics: [features, distance, models]
 
 format: |-
-  Closed book, five questions, each with several parts. Going by the previous term's paper:
+  Closed book, five questions, each with several parts. Going by the practice paper:
   one question to **explain and compare**, two to **compute and sketch**, one on
   **reading a plot**, and one to **write code** from memory.
 
@@ -13,7 +13,7 @@ weights:
   - topic: features
     weight: 5
     note: |-
-      Questions 1 and 2 of the past paper: state and compare Fisher and PCA, then compute
+      Questions 1 and 2 of the practice paper: state and compare Fisher and PCA, then compute
       Fisher's direction from numbers.
   - topic: distance
     weight: 5
@@ -29,14 +29,14 @@ predictions:
       What is Fisher's criterion and what is it trying to do? What is the difference between
       PCA and Fisher's, and when do you use each?
     why: |-
-      Question 1 of the previous paper, in three parts.
+      Question 1 of the practice paper, in three parts.
     likelihood: high
     refs: ["card:fisher-criterion", "card:pca-vs-fisher", "card:pca-or-fisher-when"]
   - q: |-
       Compute Fisher's direction in simplest integer form, then the projected means and
       variances.
     why: |-
-      Question 2. Only the numbers change from year to year.
+      Question 2 of the practice paper.
     likelihood: high
     refs: ["card:fisher-compute", "problems:fisher-and-boundaries#fb-p2"]
   - q: |-
@@ -54,7 +54,7 @@ predictions:
   - q: |-
       Show that the minimum Mahalanobis distance classifier can have two boundaries.
     why: |-
-      Not on the past paper, but it is the natural follow-up to "is MED always straight" and
+      Not on the practice paper, but it is the natural follow-up to "is MED always straight" and
       reuses the same derivation.
     likelihood: low
     refs: ["card:mmd-two-boundaries"]

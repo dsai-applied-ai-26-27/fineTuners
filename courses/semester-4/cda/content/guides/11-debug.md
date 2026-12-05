@@ -2,7 +2,7 @@
 title: 'Code debugging — the flaw catalogue'
 number: 11
 topics: [debug]
-summary: 'Both papers, Q8. Carries marks on both past papers.'
+summary: 'The debugging question. A high-priority topic.'
 ---
 
 :::warning
@@ -23,7 +23,7 @@ The exam-prep document also names the four things to produce, in order: **(1)** 
 | **6. Combining scores on different scales** | `0.5*rating + 0.5*similarity` with rating on 0–5 and similarity on 0–1: the rating dominates despite the equal weights, so α does not mean what it appears to. | Min-max both to \[0, 1] *before* combining |
 
 :::note
-**Two more that the 26.8 paper's own answer key names, which are worth knowing by name:** a **wrong join** (wrong key, or a join that silently duplicates/drops rows — always check the row count before and after), and **dropping a whole feature because it has missing values** when the missingness is itself the signal (the key's example: an `urgent` flag, where "rare but meaningful" is the point). Also: where the data is a time series, the split must be **temporal**, not grouped and not random.
+**Two more that the answer key of practice paper B names, which are worth knowing by name:** a **wrong join** (wrong key, or a join that silently duplicates/drops rows — always check the row count before and after), and **dropping a whole feature because it has missing values** when the missingness is itself the signal (the key's example: an `urgent` flag, where "rare but meaningful" is the point). Also: where the data is a time series, the split must be **temporal**, not grouped and not random.
 :::
 
 ### The checklist to run over any snippet

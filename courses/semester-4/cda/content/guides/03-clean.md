@@ -5,7 +5,7 @@ topics: [clean]
 summary: 'Lecture 2.'
 ---
 
-### Covariance vs correlation — the 26.8 Q3
+### Covariance vs correlation
 
 ```text
 Cov(A,B) = E[(A − Ā)(B − B̄)] = E[A·B] − Ā·B̄

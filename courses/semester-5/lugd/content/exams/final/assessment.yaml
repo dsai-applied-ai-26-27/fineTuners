@@ -1,13 +1,8 @@
 title: Written exam
 kind: final
 format: |-
-  Written, 40 of the course's 100 points, with a minimum of 20 to pass. The introduction
-  lecture describes its content as "questions like those asked during the lectures (see
-  slides) and like the exercises in the labs" (slide 13).
-
-  Duration, number of questions and date are not announced yet. The seminar (10 points,
-  minimum 5) and the project (40, minimum 20) have their own minimums, so the exam cannot
-  be compensated elsewhere.
+  Written. The introduction lecture describes its content as "questions like those asked
+  during the lectures (see slides) and like the exercises in the labs" (slide 13).
 
 predictions:
   - q: |-

@@ -21,32 +21,6 @@ sections (why, principles, regulation, practice) that the papers presented later
 semester will fill in. There is no mathematics beyond four probability statements about
 fairness.
 
-## How the course runs
-
-The course is a **teaching seminar**: a subject expert meets a small group, about 10 to 20
-students, for interactive study, paper presentations and guided discussion (slide 2). The
-point is that students become contributors rather than listeners.
-
-| Share | Component | What it involves |
-|---|---|---|
-| 50% | Homework | Projects in teams of 2 to 3 people |
-| 20% | Discussion and activity | Reading and presenting papers. Presenting a paper: 5 points. Reading tests: 5 points |
-| 30% | Exam | On selected topics and presentations |
-
-Read each paper before it is presented: that is the entry ticket to the discussion
-(slide 3).
-
-**Attendance** (slide 4). Regular students may miss at most 20% of the seminars. Distance
-learning students must attend at least 30%, must present a paper in person, and take the
-reading test together with the exam.
-
-:::note Two things slide 3 leaves open
-The discussion component is 20% but the slide itemises only 5 + 5 points, and it does not
-say how the rest is awarded. Under the exam it says the selected topics and presentations
-"will be marked", which most likely means they will be pointed out during the semester.
-Both are worth asking about.
-:::
-
 ## Why Responsible AI
 
 AI now shapes high-stakes decisions (slide 7):

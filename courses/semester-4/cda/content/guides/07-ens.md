@@ -2,12 +2,12 @@
 title: 'Ensembles & error decomposition'
 number: 7
 topics: [ens]
-summary: 'Lecture 3 pt 3. Carries marks on both past papers.'
+summary: 'Lecture 3 pt 3. A high-priority topic.'
 ---
 
 An ensemble is **a set of predictors whose individual decisions are combined in some way** to classify new examples. Generate multiple classifiers; each votes.
 
-### Error decomposition — asked on both papers
+### Error decomposition
 
 :::paper
 **Error = bias² + variance + noise**

@@ -21,7 +21,7 @@ every later topic of the course (collaborative filtering, content-based methods,
 evaluation, context, conversation, decision making) appears here once, in one sentence or
 one example. The lecture closes with ten questions, and the written exam asks "questions
 like those asked during the lectures", so those ten are the first exam material of the
-course. Organisation and grading are in [](guide:course-map).
+course.
 
 ## Too much choice
 

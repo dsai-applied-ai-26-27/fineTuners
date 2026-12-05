@@ -2,11 +2,11 @@
 title: 'Mining data streams'
 number: 9
 topics: [streams]
-summary: 'Lecture 9. On neither past paper: read last.'
+summary: 'Lecture 9. Lower priority: read last.'
 ---
 
 :::warning
-On **neither** past paper — Lecture 9 was taught last and was not examined in either sitting. Read it after the topics that carry marks. If it does appear, the four algorithms below are the whole lecture.
+Lower priority — Lecture 9 was taught last and is on neither practice paper. Read it after the main topics. If it does appear, the four algorithms below are the whole lecture.
 :::
 
 In a stream, data arrives one element at a time, too fast to store: if it isn't processed immediately it is lost forever. The question is always *how do you compute this with limited memory*.

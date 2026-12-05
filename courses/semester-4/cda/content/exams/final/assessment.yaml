@@ -2,12 +2,12 @@
 title: 'Final exam'
 kind: 'final'
 format: |-
-  Eight questions, the same eight slots on both past papers. Questions 1 and 8 are negatively marked.
+  Eight questions, in the same eight slots on both practice papers. Questions 1 and 8 are negatively marked.
 weights:
   - topic: 'clustering'
     weight: 5
     note: |-
-      Q4 on both papers. BFR + CURE + judge a plot.
+      Q4 on both practice papers. BFR + CURE + judge a plot.
 
   - topic: 'assoc'
     weight: 5
@@ -17,7 +17,7 @@ weights:
   - topic: 'rec'
     weight: 5
     note: |-
-      Q5 on both. Content-based one sitting, CF the other.
+      Q5 on both. Content-based on one, CF on the other.
 
   - topic: 'ens'
     weight: 5
@@ -52,9 +52,9 @@ weights:
   - topic: 'lsh'
     weight: 1
     note: |-
-      On neither final paper. Looks like midterm material.
+      On neither practice paper. Looks like midterm material.
 
   - topic: 'streams'
     weight: 1
     note: |-
-      On neither final paper. Lecture 9, taught last.
+      On neither practice paper. Lecture 9, taught last.

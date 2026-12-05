@@ -109,7 +109,7 @@ cards:
       **Interval** — numeric, no true zero. Temperature in °C.\
       **Ratio** — numeric with a true zero. Minutes of exercise per week; income.
     note: |-
-      Both papers open Q2 by asking the data type before asking for the method — so the type is the reasoning, not a preliminary.
+      Both practice papers open Q2 by asking the data type before asking for the method — so the type is the reasoning, not a preliminary.
 
   - id: 'st08'
     hy: false

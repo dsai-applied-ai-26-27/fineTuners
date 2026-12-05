@@ -170,8 +170,7 @@ disp(num2str(max(abs(x - exp(-t / tau)))))   % largest difference: small
 
 The two curves lie on top of each other and the last line prints a small number, the
 error of the solver at its default tolerance. The plot has labelled axes with time on the
-horizontal one and both signals on the same axes, which is what the report rules in
-[](guide:lab-rules) ask for.
+horizontal one and both signals on the same axes.
 
 ## Not written up
 

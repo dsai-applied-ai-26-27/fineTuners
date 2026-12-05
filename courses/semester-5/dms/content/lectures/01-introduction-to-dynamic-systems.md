@@ -16,10 +16,8 @@ sources:
 
 ## Where this fits
 
-The first lecture of Dynamic Modeling and Simulation (Assist. Prof. Dr. Adnan Osmanović,
-with teaching assistant Elma Kandić-Brdar) sets up the vocabulary for the whole course.
-Derivations and numerical methods are postponed to later lectures. The course is 5 ECTS,
-50 hours: 30 of lectures and 20 of exercises (slide 2).
+The first lecture of Dynamic Modeling and Simulation sets up the vocabulary for the whole
+course. Derivations and numerical methods are postponed to later lectures.
 
 The course has three verbs (slide 3):
 

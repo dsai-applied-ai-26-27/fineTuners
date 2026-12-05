@@ -102,3 +102,139 @@ sections:
           $$E_p + E_k + \int_0^t Bv^2\,d\sigma = E_s(0) + \int_0^t F v\,d\sigma$$
         note: |-
           Only the external force changes the total; with $F = 0$ it stays at $E_s(0)$.
+
+  - title: Physical modelling (lecture 2)
+    topic: modelling
+    rows:
+      - id: f-balance-law
+        name: General balance
+        formula: |-
+          $$\text{accumulation} = \text{inflow} - \text{outflow} + \text{generation} - \text{consumption}$$
+        note: |-
+          Momentum, charge, internal energy, mass.
+      - id: f-first-order-standard
+        name: First-order standard form
+        formula: |-
+          $$\tau\dot y + y = Ku, \qquad y(t) = KU_0\big(1 - e^{-t/\tau}\big), \qquad p = -\frac{1}{\tau}$$
+        note: |-
+          Step from rest. 63.2% at $\tau$, 86.5% at $2\tau$, 95% at $3\tau$, 98% at $4\tau$.
+      - id: f-rc-circuit
+        name: RC circuit
+        formula: |-
+          $$RC\,\dot v_C + v_C = v_i, \qquad \tau = RC, \qquad \frac{V_C}{V_i} = \frac{1}{RCs + 1}$$
+      - id: f-thermal-first-order
+        name: Thermal first-order model
+        formula: |-
+          $$C_{th}\dot T = P_h - \frac{T - T_o}{R_{th}}, \qquad \tau = R_{th}C_{th}, \qquad T_{ss} = T_o + R_{th}P_h$$
+      - id: f-second-order-standard
+        name: Second-order standard form
+        formula: |-
+          $$\ddot y + 2\zeta\omega_n\dot y + \omega_n^2 y = K\omega_n^2 u, \qquad s_{1,2} = -\zeta\omega_n \pm \omega_n\sqrt{\zeta^2 - 1}$$
+        note: |-
+          $\zeta = 0$ undamped, $0 < \zeta < 1$ underdamped, $\zeta = 1$ critical,
+          $\zeta > 1$ overdamped.
+      - id: f-damped-frequency
+        name: Damped oscillation frequency
+        formula: |-
+          $$\omega_d = \omega_n\sqrt{1 - \zeta^2}, \qquad c_{cr} = 2\sqrt{km}$$
+        note: |-
+          Envelope decays as $e^{-\zeta\omega_n t}$.
+
+  - title: Laplace domain and transfer functions (lecture 2)
+    topic: transfer-functions
+    rows:
+      - id: f-laplace-derivatives
+        name: Laplace transform of derivatives
+        formula: |-
+          $$\mathcal L\{\dot f\} = sF - f(0^-), \qquad \mathcal L\{\ddot f\} = s^2F - sf(0^-) - \dot f(0^-)$$
+      - id: f-laplace-pairs
+        name: Common transform pairs
+        formula: |-
+          $$\mathcal L\{1\} = \frac1s, \qquad \mathcal L\{e^{-at}\} = \frac{1}{s + a}, \qquad \mathcal L\{\sin\omega t\} = \frac{\omega}{s^2 + \omega^2}$$
+      - id: f-tf-definition
+        name: Transfer function of a linear ODE
+        formula: |-
+          $$G(s) = \frac{Y(s)}{U(s)} = \frac{b_ms^m + \dots + b_1s + b_0}{a_ns^n + \dots + a_1s + a_0}$$
+        note: |-
+          LTI, zero initial conditions, one stated input and output. DC gain $G(0)$.
+      - id: f-interconnections
+        name: Block interconnections
+        formula: |-
+          $$G_{series} = G_1G_2, \qquad G_{parallel} = G_1 + G_2, \qquad G_{cl} = \frac{G}{1 + GH}$$
+        note: |-
+          Negative feedback; the closed-loop poles are the roots of $1 + GH = 0$.
+
+  - title: State space and linearisation (lecture 3)
+    topic: linearisation
+    rows:
+      - id: f-jacobian-linearisation
+        name: Linearisation around an operating point
+        formula: |-
+          $$\delta\dot x = A\,\delta x + B\,\delta u, \quad A = \frac{\partial f}{\partial x}\Big|_e, \quad B = \frac{\partial f}{\partial u}\Big|_e, \quad C = \frac{\partial h}{\partial x}\Big|_e, \quad D = \frac{\partial h}{\partial u}\Big|_e$$
+        note: |-
+          First solve $f(x_e, u_e) = 0$. Deviations $\delta x = x - x_e$.
+      - id: f-tank-linearised
+        name: Gravity-drained tank, linearised
+        formula: |-
+          $$A_t\dot h = q_i - a\sqrt{2gh}, \qquad q_{i,e} = a\sqrt{2gh_e}, \qquad \tau = \frac{2A_t\sqrt{h_e}}{a\sqrt{2g}}, \qquad K = \frac{\tau}{A_t}$$
+        note: |-
+          $\tau$ and $K$ grow with $\sqrt{h_e}$.
+      - id: f-pendulum
+        name: Actuated pendulum
+        formula: |-
+          $$m\ell^2\ddot\theta + b\dot\theta + mg\ell\sin\theta = u, \qquad \text{linearised gravity term } mg\ell\cos\theta_e\,\delta\theta$$
+        note: |-
+          $\theta$ from the downward vertical: $\cos 0 = 1$ restoring, $\cos\pi = -1$
+          destabilising.
+
+  - title: Numerical simulation (lecture 4)
+    topic: numerical
+    rows:
+      - id: f-euler-explicit
+        name: Explicit Euler
+        formula: |-
+          $$x_{k+1} = x_k + h\,f(t_k, x_k, u_k), \qquad \text{LTI: } x[k+1] = (I + hA)x[k] + hBu[k]$$
+      - id: f-heun
+        name: Heun (improved Euler)
+        formula: |-
+          $$\tilde x_{k+1} = x_k + hf(t_k, x_k), \qquad x_{k+1} = x_k + \frac h2\big[f(t_k, x_k) + f(t_{k+1}, \tilde x_{k+1})\big]$$
+      - id: f-euler-stability
+        name: Euler stability for the test equation
+        formula: |-
+          $$\dot x = \lambda x: \quad |1 + h\lambda| < 1 \iff 0 < h < \frac{2}{|\lambda|} \ (\lambda < 0)$$
+      - id: f-error-orders
+        name: Local and global error
+        formula: |-
+          $$e_{local} = O(h^{p+1}), \qquad e_{global} = O(h^p)$$
+        note: |-
+          $p = 1$ Euler, 2 Heun, 4 RK4.
+      - id: f-tolerance
+        name: Error-control criterion
+        formula: |-
+          $$|e_i| \le \text{AbsTol}_i + \text{RelTol}\,|x_i|$$
+      - id: f-euler-discretised-first-order
+        name: First-order model discretised with Euler
+        formula: |-
+          $$x[k+1] = \Big(1 - \frac{T_s}{\tau}\Big)x[k] + \frac{KT_s}{\tau}u[k]$$
+
+  - title: Monte Carlo and discrete events (lecture 5)
+    topic: monte-carlo
+    rows:
+      - id: f-mc-mean-std
+        name: Sample mean and standard deviation
+        formula: |-
+          $$\bar y = \frac1N\sum_{i=1}^N y^{(i)}, \qquad s_y = \sqrt{\frac{1}{N-1}\sum_{i=1}^N\big(y^{(i)} - \bar y\big)^2}$$
+      - id: f-mc-probability
+        name: Monte Carlo probability estimate
+        formula: |-
+          $$\hat p = \frac1N\sum_{i=1}^N \mathbf 1\{y^{(i)} > y_{max}\}, \qquad \text{error} \propto \frac{1}{\sqrt N}$$
+      - id: f-empirical-cdf
+        name: Empirical CDF
+        formula: |-
+          $$\hat F_Y(y) = \frac1N\sum_{i=1}^N \mathbf 1\{y^{(i)} \le y\}$$
+      - id: f-utilisation
+        name: Server utilisation
+        formula: |-
+          $$\rho = \frac{\lambda}{\mu} < 1$$
+        note: |-
+          $\lambda$ arrival rate, $\mu$ service rate. Queues grow sharply as $\rho \to 1$.

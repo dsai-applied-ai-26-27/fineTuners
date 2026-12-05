@@ -131,7 +131,7 @@ $\varphi(d_1) = 0.64 > \varphi(d_2) = 0.04$, and the classification flips.
 
 ## kNN in code
 
-The past paper asked for the algorithm as two functions. Four steps for one point: distance
+The practice paper asks for the algorithm as two functions. Four steps for one point: distance
 to every training point, sort, take the $k$ smallest, majority vote.
 
 ```python
@@ -159,5 +159,5 @@ first, or the one with the largest units dominates the distance.
 ## Practise
 
 [](deck:ch6-distance), then [](problems:fisher-and-boundaries#fb-p3) and
-[](problems:fisher-and-boundaries#fb-p4). Question 4 of [the past paper](paper:final/past-paper)
+[](problems:fisher-and-boundaries#fb-p4). Question 4 of [the practice paper](paper:final/past-paper)
 is the MED derivation with a sketch.

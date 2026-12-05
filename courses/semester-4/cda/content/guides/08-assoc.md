@@ -2,7 +2,7 @@
 title: 'Frequent itemsets & association rules'
 number: 8
 topics: [assoc]
-summary: 'Lecture 8. Carries marks on both past papers.'
+summary: 'Lecture 8. A high-priority topic.'
 ---
 
 The market-basket model: a large set of **items**, a large set of **baskets**, each basket a small subset of items. You want rules of the form "people who bought \{x, y, z} tend to buy \{v, w}".

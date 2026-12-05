@@ -305,8 +305,8 @@ questions:
     expected: abstain
     q: On what date is the Applied AI final report due?
     why: >
-      guides/seminar-work-guidelines.md and exams/seminar/assessment.yaml both say
-      final deadlines are announced by the instructor. No date is given.
+      The AAI notes cover project design, not how the seminar is organised. No date is
+      given anywhere in them.
 
   - id: u35
     course: ads2

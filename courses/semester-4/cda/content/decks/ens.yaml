@@ -15,7 +15,7 @@ cards:
       \
       where **t** = the true target, **D** = a randomly drawn training set, **y(x;D)** = the prediction of the model trained on D, and **h\*(x) = E\[t|x]** = the Bayes-optimal predictor.
     note: |-
-      Asked on **both** papers. It is the single highest-frequency formula in this course — write it until it's automatic.
+      On **both** practice papers. It is the single highest-frequency formula in this course — write it until it's automatic.
 
   - id: 'en02'
     hy: true
@@ -137,7 +137,7 @@ cards:
       \
       (Also **stacking** and **voting classifiers** as general ensembles, and **mixture of experts**.)
     note: |-
-      The 26.8 paper asks for exactly four, so have four ready and say which family each belongs to — the marks are for the pairing, not the names.
+      Practice paper B asks for exactly four, so have four ready and say which family each belongs to — the marks are for the pairing, not the names.
 
   - id: 'en08'
     hy: true

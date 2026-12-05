@@ -20,8 +20,7 @@ problems at the end. This page works through it in order, with every exercise so
 
 :::note Where it sits among the lab exercises
 The slides do not say which of the ten lab exercises they belong to, so the page is filed
-as session 0, before lab exercise 1. Nothing in the slides is marked for hand-in. The
-rules that apply to graded exercises are in [](guide:lab-rules).
+as session 0, before lab exercise 1.
 :::
 
 ## MATLAB and Simulink
@@ -363,14 +362,6 @@ $-0.0754$.
 The hand derivation and the spot check are added here; the slide asks only for the script.
 :::
 
-## Hand in
+## Where next
 
-Nothing is marked for submission in these slides. For a graded exercise, the checklist is:
-
-- [ ] Lab Preparation taken at the start of the session.
-- [ ] Report written in the C3 template, with derivations, the Simulink model and plots
-      made in MATLAB.
-- [ ] All `.m`, `.mlx` and `.slx` files, running without errors.
-- [ ] One zip, named as the policy requires, on C3 within 7 days.
-
-Details: [](guide:lab-rules). Drill the basics: [](deck:matlab-basics).
+Drill the basics: [](deck:matlab-basics).

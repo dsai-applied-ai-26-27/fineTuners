@@ -16,10 +16,8 @@ sources:
 ## Where this fits
 
 Week 2 is a working session, a "seminar studio": by the end of it each student has an
-**initial project concept**, written into a project canvas on Moodle, reviewed by a peer
-and pitched. The outcome is "one feasible concept, not a final approved topic" (slide 2).
-It is the first deliverable of the seminar schedule in
-[](guide:seminar-work-guidelines): a statement of interest or initial topic proposal.
+**initial project concept**, written into a project canvas, reviewed by a peer and
+pitched. The outcome is "one feasible concept, not a final approved topic" (slide 2).
 
 ## The anatomy of an Applied AI project
 
@@ -195,16 +193,6 @@ assembled here from slide 5.)
 - What is the baseline?
 - How will you evaluate success?
 
-## Before week 3
-
-- [ ] Revise the canvas after the peer review.
-- [ ] Identify one realistic **primary dataset** and one **backup** candidate.
-- [ ] Find **two reliable sources**.
-- [ ] Explain feasibility in 3 to 5 sentences.
-- [ ] Submit the Moodle form only when instructed.
-
 ## Where next
 
 - Drill: [](deck:project-design).
-- The whole seminar, its criteria and its schedule: [](guide:seminar-work-guidelines) and
-  [](exam:seminar).

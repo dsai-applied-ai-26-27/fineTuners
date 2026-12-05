@@ -1,7 +1,7 @@
 # Ids are permanent: people's progress is keyed by them.
 title: 'Lab drills'
 instructions: |-
-  Exam-shaped prompts taken from the labs, beside the ones on the past paper and the two sample papers. Read the prompt, write the code on paper, then open the solution.
+  Exam-shaped prompts taken from the labs, beside the ones on the three practice papers. Read the prompt, write the code on paper, then open the solution.
 questions:
   - id: drill-01
     title: 'Stratified k-fold by hand'

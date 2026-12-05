@@ -22,10 +22,8 @@ feature extraction are about the first box; the lectures on distance-based and
 statistics-based classification are about the second.
 
 :::note Not in these notes
-Slides 2 to 11 cover organisation. The part worth keeping: grading is project 40%
-(lab 10%, project 25%, quiz 5%), midterm 20% (after week 5, one attempt, threshold 50%) and
-a mandatory final 40% (threshold 50%). The main textbook is Fieguth, *An Introduction to
-Pattern Recognition and Machine Learning* (slides 8 and 10).
+Slides 2 to 11 cover how the course runs. The main textbook is Fieguth, *An Introduction
+to Pattern Recognition and Machine Learning* (slides 8 and 10).
 :::
 
 ## Why learn from examples

@@ -254,3 +254,82 @@ sections:
         note: |-
           Horizontal arm $L$ at height $h$, vertical prismatic joint $q_2$ (lecture 3,
           Example 8).
+
+  - title: Inverse kinematics
+    topic: kinematics
+    rows:
+      - id: f-ik-polar
+        name: Polar (RP) robot
+        formula: |-
+          $$q_2 = \sqrt{x_d^2 + y_d^2}, \qquad q_1 = \operatorname{atan2}(y_d, x_d)$$
+        note: |-
+          atan2 takes $(y, x)$ and keeps the quadrant. At the origin $q_1$ is free.
+      - id: f-ik-2r-elbow
+        name: 2R arm, elbow angle
+        formula: |-
+          $$D = \frac{x_d^2 + y_d^2 - l_1^2 - l_2^2}{2l_1l_2}, \qquad q_2 = \operatorname{atan2}\big(\pm\sqrt{1 - D^2},\ D\big)$$
+        note: |-
+          Two branches for $|D| < 1$; they merge at $|D| = 1$; none for $|D| > 1$.
+      - id: f-ik-2r-shoulder
+        name: 2R arm, shoulder angle
+        formula: |-
+          $$q_1 = \operatorname{atan2}(y_d, x_d) - \operatorname{atan2}(l_2\sin q_2,\ l_1 + l_2\cos q_2)$$
+        note: |-
+          Same sign of $\sin q_2$ as in the elbow step.
+      - id: f-ik-3r-wrist-point
+        name: Planar 3R arm with orientation
+        formula: |-
+          $$x_w = x_d - l_3\cos\phi_d, \quad y_w = y_d - l_3\sin\phi_d, \quad q_3 = \phi_d - q_1 - q_2$$
+      - id: f-ik-spatial-3r
+        name: Anthropomorphic 3R arm, reduction to 2R
+        formula: |-
+          $$q_1 = \operatorname{atan2}(y_w, x_w), \qquad r = \sqrt{x_w^2 + y_w^2}, \qquad z_n = z_w - h$$
+        note: |-
+          Then solve the 2R problem in $(r, z_n)$ with $L_2$, $L_3$. Base turned by $\pi$ with
+          $r = -\rho$ gives two more solutions.
+      - id: f-ik-wrist-centre
+        name: Wrist centre and wrist rotation
+        formula: |-
+          $$\boldsymbol p_w = \boldsymbol p_d - d_E\,\boldsymbol a_d, \qquad \boldsymbol R^3_E = (\boldsymbol R^0_3)^\top\boldsymbol R_d$$
+        note: |-
+          $\boldsymbol a_d$ is the third column of $\boldsymbol R_d$.
+      - id: f-ik-zyz-wrist
+        name: ZYZ wrist angles
+        formula: |-
+          $$q_5 = \operatorname{atan2}\Big(\sqrt{r_{13}^2 + r_{23}^2},\ r_{33}\Big), \quad q_4 = \operatorname{atan2}(r_{23}, r_{13}), \quad q_6 = \operatorname{atan2}(r_{32}, -r_{31})$$
+        note: |-
+          Wrist flip $(q_4 + \pi, -q_5, q_6 + \pi)$. At $q_5 = 0$ only $q_4 + q_6$ is fixed.
+      - id: f-ik-calibration
+        name: Flange pose for the IK solver
+        formula: |-
+          $$\boldsymbol T^0_{F,d} = (\boldsymbol T^G_0)^{-1}\,\boldsymbol T^G_{E,d}\,(\boldsymbol T^F_E)^{-1}$$
+
+  - title: Differential kinematics
+    topic: diffkin
+    rows:
+      - id: f-dk-2r-jacobian
+        name: Jacobian of the planar 2R arm
+        formula: |-
+          $$\boldsymbol J_{xy} = \begin{bmatrix} -l_1s_1 - l_2s_{12} & -l_2s_{12} \\ l_1c_1 + l_2c_{12} & l_2c_{12} \end{bmatrix}, \qquad \dot\phi = \dot q_1 + \dot q_2$$
+      - id: f-dk-point-velocity
+        name: Velocity of a point on a rotating body
+        formula: |-
+          $$\boldsymbol v_P = \boldsymbol\omega \times (\boldsymbol p_P - \boldsymbol p_A), \qquad \boldsymbol v_E = \boldsymbol v_F + \boldsymbol\omega \times \boldsymbol r$$
+        note: |-
+          $A$ is any point on the axis; $\boldsymbol r$ the offset from $F$ to $E$.
+      - id: f-dk-skew
+        name: Angular velocity from a rotation matrix
+        formula: |-
+          $$\boldsymbol S(\boldsymbol\omega) = \dot{\boldsymbol R}\boldsymbol R^\top, \qquad \boldsymbol\omega = (S_{32}, S_{13}, S_{21})$$
+        note: |-
+          $\boldsymbol S(\boldsymbol\omega)\boldsymbol r = \boldsymbol\omega \times \boldsymbol r$.
+      - id: f-dk-columns
+        name: Geometric Jacobian columns
+        formula: |-
+          $$\text{revolute: } \begin{bmatrix} \boldsymbol z_{i-1} \times (\boldsymbol p_E - \boldsymbol p_{O_{i-1}}) \\ \boldsymbol z_{i-1} \end{bmatrix}, \qquad \text{prismatic: } \begin{bmatrix} \boldsymbol z_{i-1} \\ \boldsymbol 0 \end{bmatrix}$$
+        note: |-
+          Read $\boldsymbol z_{i-1}$ and $\boldsymbol p_{O_{i-1}}$ from $\boldsymbol T^0_{i-1}$; all in the base frame.
+      - id: f-dk-zyz-rates
+        name: ZYZ angle rates to angular velocity
+        formula: |-
+          $$\boldsymbol\omega = \dot\varphi\,\boldsymbol k + \dot\vartheta\,\boldsymbol R_z(\varphi)\boldsymbol j + \dot\psi\,\boldsymbol R_z(\varphi)\boldsymbol R_y(\vartheta)\boldsymbol k$$

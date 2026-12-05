@@ -7,10 +7,11 @@ status: active          # active | archived
 has_educator: true      # someone writes it: its page does not ask for an educator
 hue: 200                # course colour, 0-359 on the hue wheel
 order: 2
-description: Modelling and simulating dynamic systems, with ten laboratory exercises in MATLAB and Simulink. So far this page holds lecture 1 on dynamic systems, how the labs run and are graded, a MATLAB introduction, and labs 1 to 3.
+description: Modelling and simulating dynamic systems, with ten laboratory exercises in MATLAB and Simulink. This page holds lecture 1 on dynamic systems, a compact study script and a midterm deck for lectures 1 to 5, how the labs run and are graded, and a MATLAB introduction.
 
-# Only lab material has arrived so far, so the topics follow the labs. Add the lecture
-# units here when the lectures come. Ids are permanent.
+# The first two topics follow the labs, the rest the lectures (dynamic-systems is lecture 1,
+# modelling and transfer-functions lecture 2, linearisation lecture 3, numerical lecture 4,
+# monte-carlo and discrete-event lecture 5). Ids are permanent.
 topics:
   - id: matlab
     title: MATLAB and Simulink basics
@@ -21,3 +22,21 @@ topics:
   - id: dynamic-systems
     title: What a dynamic system is
     short: Dynamic systems
+  - id: modelling
+    title: Physical modelling, first- and second-order systems
+    short: Modelling
+  - id: transfer-functions
+    title: Laplace transform, transfer functions and poles
+    short: Transfer functions
+  - id: linearisation
+    title: State space, equilibria and linearisation
+    short: Linearisation
+  - id: numerical
+    title: Numerical simulation and solvers
+    short: Numerical simulation
+  - id: monte-carlo
+    title: Monte Carlo simulation under uncertainty
+    short: Monte Carlo
+  - id: discrete-event
+    title: Discrete-event simulation and queues
+    short: Discrete events

@@ -2,10 +2,10 @@
 title: 'Data types → which correlation, and χ²'
 number: 2
 topics: [stats]
-summary: 'Lecture 2. Carries marks on both past papers.'
+summary: 'Lecture 2. A high-priority topic.'
 ---
 
-Both papers open Q2 the same way: here is a variable, **what data type is it**, and **which method measures the relationship**. The data type decides everything, so answer in that order and the marks follow.
+Both practice papers open Q2 the same way: here is a variable, **what data type is it**, and **which method measures the relationship**. The data type decides everything, so answer in that order and the marks follow.
 
 :::paper
 **Both variables numeric (continuous), relationship roughly linear** → **Pearson correlation**.

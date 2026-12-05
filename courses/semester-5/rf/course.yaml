@@ -9,8 +9,8 @@ hue: 95                # course colour, 0-359 on the hue wheel
 order: 7
 description: Fundamental concepts and basic algorithms of robotic manipulators. Rigid-body transformations, direct, inverse and differential kinematics, motion planning, dynamics and control, with an introduction to AI reasoning, probabilistic robotics and robot vision.
 
-# The thematic units of the course overview (slides 5 and 6), in teaching order. Only the
-# first has content so far. Ids are permanent.
+# The thematic units of the course overview (slides 5 and 6), in teaching order. Lectures
+# 1 to 5 cover intro, transformations, kinematics and diffkin. Ids are permanent.
 topics:
   - id: intro
     title: Introduction to robotics

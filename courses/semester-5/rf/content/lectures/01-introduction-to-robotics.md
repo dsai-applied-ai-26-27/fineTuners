@@ -649,4 +649,3 @@ workspace), or every route to it may make some link, not necessarily the tool, c
 - Drill: [](deck:introduction).
 - Compute: [](problems:introduction-practice).
 - Definitions: [the glossary](glossary). Equations: [the formula sheet](formulas).
-- Organisation and grading: [](guide:course-map).
