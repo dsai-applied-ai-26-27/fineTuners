@@ -36,7 +36,7 @@ us is at most 0.1 below ours (here 0.51). It is 0.70, so the model's grades of a
 answers are used below.
 
 The tags were less consistent than the grades. Kemal put "unsupported citation" on 17 of the
-23 sample answers that cite a passage and on none of the others; Volodymyr and the model used
+21 sample answers that cite a passage and on none of the others; Volodymyr and the model used
 it on none. The grading page did not show the cited passages, so nobody could check a
 citation, and the tag measured whether an answer cites, not whether the citation holds. We
 do not report it from this round. The page now shows the sources under each answer.

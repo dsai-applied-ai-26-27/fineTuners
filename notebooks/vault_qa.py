@@ -393,7 +393,8 @@ def run(name: str, questions: list[dict], provider: str, model: str, top_k: int 
                 "model_settings": reply["settings"], "served_by": reply["served_by"],
                 "date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "prompt_version": PROMPT_VERSION, "top_k": top_k,
-                "retrieved": [{"source": p["source"], "score": p["score"]} for p in retrieved or []],
+                "retrieved": [{"source": p["source"], "score": p["score"], "text": p["text"]}
+                              for p in retrieved or []],
                 "question": q["question"], "reference": q["reference"],
                 "expected": q.get("expected", "answer"), "answer": reply["text"], "usage": reply["usage"],
             }
@@ -404,6 +405,38 @@ def run(name: str, questions: list[dict], provider: str, model: str, top_k: int 
     print(f"{name}: finished, {len(done_ids(path))} answers in {path.relative_to(ROOT)}")
     return path
 
+
+
+# ---------------------------------------------------------------- citations -----------------
+# The model cites the passages it used as [1], [2]; gpt-oss sometimes writes 【1】 or 【1†L3】.
+# For a reader the numbers are resolved to the notes they point at. Some citations are wrong
+# whatever the passages say: one in an answer that got no passages, or a number above the
+# number of passages.
+
+CITATION = re.compile(r"\[(\d+)\]|【(\d+)[^】]*】")
+# Brackets inside code or maths are not citations: tf([2], [3, 1]), dp[0][w].
+NOT_PROSE = re.compile(r"```.*?```|`[^`]*`|\$\$.*?\$\$|\$[^$]*\$|\\\[.*?\\\]|\\\(.*?\\\)", re.S)
+
+
+def citations(answer: str) -> list[int]:
+    """The passage numbers an answer cites, outside code and maths."""
+    return sorted({int(a or b) for a, b in CITATION.findall(NOT_PROSE.sub(" ", answer or ""))})
+
+
+def with_sources(answer: str, retrieved: list[dict]) -> str:
+    """The answer as a student sees it: citations written [n], the cited notes listed under it."""
+    text = CITATION.sub(lambda m: f"[{m.group(1) or m.group(2)}]", answer or "")
+    cited = [f"[{n}] {retrieved[n - 1]['source']}" for n in citations(answer) if 1 <= n <= len(retrieved or [])]
+    return text + ("\n\nSources:\n" + "\n".join(cited) if cited else "")
+
+
+def citation_problems(answer: str, retrieved: list[dict] | None) -> list[str]:
+    """Citations that cannot be right whatever the passages say."""
+    numbers, n = citations(answer), len(retrieved or [])
+    if numbers and n == 0:
+        return ["cites a passage but was given no notes"]
+    out = [f"cites [{k}] but was given {n} passages" for k in numbers if not 1 <= k <= n]
+    return out
 
 # ---------------------------------------------------------------- grading -------------------
 # The rubric from the Week 6 handout: correct, partial or incorrect against the reference,

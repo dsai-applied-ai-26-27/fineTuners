@@ -24,6 +24,8 @@ def build() -> Path:
     # The sample is fixed: its answers are in sample50.csv and the model's grades of exactly those
     # answers in sample50_gemini.jsonl, both written when the sample was drawn.
     gemini = {g["item"]: g for g in vq.read_jsonl(GRADES_DIR / "sample50_gemini.jsonl")}
+    # The passages each sample answer was given, as they were when it was answered.
+    sources = {s["item"]: s["passages"] for s in vq.read_jsonl(GRADES_DIR / "sample50_sources.jsonl")}
     titles = {slug: vq.course_title(slug) for slug in {r["course"] for r in sheet}}
     items = []
     for row in sheet:
@@ -34,7 +36,10 @@ def build() -> Path:
             expected = "reject-premise"
         items.append({
             "item": row["item"], "course": titles[row["course"]],
-            "question": row["question"], "reference": row["reference"], "answer": row["answer"],
+            "question": row["question"], "reference": row["reference"],
+            "answer": vq.CITATION.sub(lambda m: f"[{m.group(1) or m.group(2)}]", row["answer"]),
+            "passages": sources.get(row["item"], []), "cited": vq.citations(row["answer"]),
+            "citation_problems": vq.citation_problems(row["answer"], sources.get(row["item"], [])),
             "expected": vq.EXPECTED_TEXT[expected],
             "gemini": {"grade": g["grade"], "tags": g["tags"], "reason": g["reason"]} if g else None,
         })
@@ -146,6 +151,17 @@ function typeset(el) {
     { left: "$$", right: "$$", display: true }, { left: "\\[", right: "\\]", display: true },
     { left: "\\(", right: "\\)", display: false }, { left: "$", right: "$", display: false } ] });
 }
+function passagesBlock(it) {
+  if (it.citation_problems.length) {
+    return `<div class="card"><div class="label">Citations</div><span class="disagree">${it.citation_problems.join('; ')}</span></div>`;
+  }
+  if (!it.passages.length) return `<div class="card"><div class="label">Citations</div>This answer was given no notes and cites none.</div>`;
+  const rows = it.passages.map((p, k) => {
+    const n = k + 1, cited = it.cited.includes(n);
+    return `<details ${cited ? 'open' : ''}><summary>[${n}] ${p.source}${cited ? ' · cited' : ''}</summary><div class="content">${render(p.text)}</div></details>`;
+  }).join('');
+  return `<div class="card"><div class="label">Passages the answer was given (cited ones open)</div>${rows}</div>`;
+}
 function block(label, text, cls) {
   return `<div class="card ${cls || ""}"><div class="label">${label}</div><div class="content">${render(text)}</div></div>`;
 }
@@ -170,6 +186,7 @@ function draw() {
   html += block("Reference answer", it.reference);
   html += `<div class="card"><div class="label">What a correct reply does</div>${it.expected}</div>`;
   html += block("Answer to grade", it.answer);
+  html += passagesBlock(it);
   html += `<div class="card"><div class="label">Your grade${locked ? " · submitted" : ""}</div><div class="grade-row">` +
     GRADES.map((g, k) => `<button class="g ${g} ${chosen === g ? "on" : ""}" data-grade="${g}" ${locked ? "disabled" : ""}>${k + 1} · ${g}</button>`).join("") +
     `<button id="submit" ${!locked && s.pick ? "" : "disabled"}>Submit and show Gemini's grade ⏎</button>` +
