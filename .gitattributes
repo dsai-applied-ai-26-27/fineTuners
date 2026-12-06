@@ -1,0 +1,5 @@
+# Text files are stored with LF line endings, whatever each of us has in core.autocrlf.
+* text=auto eol=lf
+*.docx binary
+*.pdf binary
+*.png binary

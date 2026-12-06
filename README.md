@@ -24,6 +24,9 @@ Fine-tuning is tried only if prompting cannot fix notation, answer format or cit
 | [notebooks/03_grade_and_compare.ipynb](notebooks/03_grade_and_compare.ipynb) | Grading (both of us by hand on 50 answers, a model from another family on all of them, blind to the run) and the comparison. |
 | [notebooks/04_agreement_and_comparison.ipynb](notebooks/04_agreement_and_comparison.ipynb) | Agreement of the three graders on the 50 sample answers (grades and tags), and B0 against B1 on the dev questions. |
 | `notebooks/vault_qa.py` | Code the notebooks share: questions, notes index, prompts, model calls, grading. |
+| `notebooks/make_grading_page.py`, `notebooks/make_sample_sources.py` | Build the hand-grading page and the passages each sample answer cites. |
+| `results/` | Every B0 and B1 answer on the dev questions (`<run>.jsonl`, with the model id, provider, settings, date and passages used) and the model grader's grade of each (`<run>.grades.jsonl`). |
+| `grades/` | The blind sample of 50 answers: `grade.html` (the grading page), `sample50.csv` (the answers, run hidden), `kemal.csv` and `volodymyr.csv` (our grades), `sample50_key.csv` (which run each answer came from), `sample50_gemini.jsonl` (the model grader's grades) and `sample50_sources.jsonl` (the passages behind each answer). |
 | [docs/held-out-split.yaml](docs/held-out-split.yaml) | The split, seed 2026: 684 dev and 307 test questions by topic, and the 41 unanswerable questions by category (22 dev, 19 test). |
 | [data/unanswerable-questions.yaml](data/unanswerable-questions.yaml) | 41 questions the notes do not answer, or answer the other way. |
 | [data/classmate-questions.yaml](data/classmate-questions.yaml) | 25 questions from a classmate in their own words. Test only, reported separately. |
@@ -43,7 +46,13 @@ Put the API keys in a file `.env` in this folder (it is in `.gitignore`):
 ```
 GROQ_API_KEY=...
 GEMINI_API_KEY=...
+OPENROUTER_API_KEY=...
 ```
+
+A second key per provider can go in `GROQ_API_KEY_ALT`, `GEMINI_API_KEY_ALT` and
+`OPENROUTER_API_KEY_ALT`; calls take turns between the keys that are set. Through OpenRouter
+each model is pinned to one provider with no fallback (`ROUTE_SETTINGS` in `vault_qa.py`):
+`openai/gpt-oss-20b` to Groq and `google/gemini-3.5-flash-lite` to Google AI Studio.
 
 Then run the notebooks in order from `notebooks/`. Notebook 02 and the grading in 03 stop
 on a provider's daily limit; run the cell again later and it continues where it stopped.
