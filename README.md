@@ -27,12 +27,12 @@ Fine-tuning is tried only if prompting cannot fix notation, answer format or cit
 | `notebooks/make_grading_page.py`, `notebooks/make_sample_sources.py` | Build the hand-grading page and the passages each sample answer cites. |
 | `results/` | Every B0 and B1 answer on the dev questions (`<run>.jsonl`, with the model id, provider, settings, date and passages used) and the model grader's grade of each (`<run>.grades.jsonl`). |
 | `grades/` | The blind sample of 50 answers: `grade.html` (the grading page), `sample50.csv` (the answers, run hidden), `kemal.csv` and `volodymyr.csv` (our grades), `sample50_key.csv` (which run each answer came from), `sample50_gemini.jsonl` (the model grader's grades) and `sample50_sources.jsonl` (the passages behind each answer). |
-| [docs/held-out-split.yaml](docs/held-out-split.yaml) | The split, seed 2026: 684 dev and 307 test questions by topic, and the 41 unanswerable questions by category (22 dev, 19 test). |
+| [docs/held-out-split.yaml](docs/held-out-split.yaml) | The split, seed 2026: 669 dev and 306 test questions by topic, and the 41 unanswerable questions by category (22 dev, 19 test). |
 | [data/unanswerable-questions.yaml](data/unanswerable-questions.yaml) | 41 questions the notes do not answer, or answer the other way. |
 | [data/classmate-questions.yaml](data/classmate-questions.yaml) | 25 questions from a classmate in their own words. Test only, reported separately. |
 | [docs/data-cards.md](docs/data-cards.md) | The data cards. |
 | [docs/Week_06_Handout_Sivro_Rodin.pdf](docs/Week_06_Handout_Sivro_Rodin.pdf) | Week 6 handout: literature matrix, data cards, the dataset opened. Its counts are from before the past exams were removed. |
-| [docs/comparison.md](docs/comparison.md) | B0 and B1 on the dev questions, due 14 December: what ran, whether the model grader can be used, the results and five errors. |
+| [docs/comparison.md](docs/comparison.md) | The comparison file due 14 December, in the seven parts of the brief: run, baseline, approach, comparison, five errors, open risk and our feedback. Validation numbers only. |
 | [docs/Week_08_Four_Answers_Sivro_Rodin.pdf](docs/Week_08_Four_Answers_Sivro_Rodin.pdf) | Week 8 four answers: baseline, split, one metric, one open risk. |
 
 ## Running it
