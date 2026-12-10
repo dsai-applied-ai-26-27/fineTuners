@@ -1,122 +1,139 @@
-# B0 and B1 on the dev questions
+# Comparison: B0 and B1 on the validation split
 
-Team Fine-Tuners (Kemal Sivro, Volodymyr Rodin). Due Monday 14 December 2026.
-The numbers come from `notebooks/04_agreement_and_comparison.ipynb`.
+Team Fine-Tuners: Kemal Sivro (20015), Volodymyr Rodin (20188). Applied AI 2026-27, due
+Monday 14 December 2026.
 
-## What ran
+Every number in this file is a validation number (the dev side of the split). The test split
+and the classmate questions were not read.
 
-| | B0 | B1 |
-|---|---|---|
-| Notes in the prompt | none | 5 passages from BM25 over the course's notes |
-| Model | `openai/gpt-oss-20b` | `openai/gpt-oss-20b` |
-| Served by | Groq | Groq, through OpenRouter pinned to Groq |
-| Settings | temperature 0, reasoning effort low, at most 1000 tokens | same |
-| Date | 5 December 2026 | 5 December 2026 |
-| Questions | 706 dev questions: 684 from the courses, 22 unanswerable | same |
+## 1. Run
 
-The four answers sheet named Llama 3.1 8B. On 5 December Groq's free tier no longer offered
-it, so both runs use `openai/gpt-oss-20b` (open weights, Apache 2.0). Every answer in
-`results/` records the model id the API reported, the provider, the settings and the date.
-The test split and the classmate questions were not read.
+- **Who and when.** Kemal Sivro answered and graded the validation questions on 5 December
+  2026. One answer, `unanswerable:u34`, was asked again on 9 December 2026 after the AAI notes left
+  the data (see the split below).
+- **Notebooks.** `notebooks/02_baseline_bm25.ipynb` answers the questions (B0 and B1).
+  `notebooks/03_grade_and_compare.ipynb` grades them and prints the primary metric.
+  `notebooks/04_agreement_and_comparison.ipynb` computes the grader agreement, the counts
+  on the same questions and the table per course. Each runs from the first cell to the last.
+- **Clean clone.** On 9 December 2026 notebooks 02 and 03 ran from the first cell to the last in
+  a clean clone of the repository with no API keys. Every answer and
+  grade was read from `results/`, so nothing was asked again, and both notebooks are saved with
+  their output.
+- **Split file.** `docs/held-out-split.yaml`, seed 2026, written by
+  `notebooks/01_open_vault.ipynb`: the file named in the four answers. Since then two sets of
+  questions left the data because they are about how a course is run, not theory: 11 questions
+  on course rules (5 December: 6 validation, 5 test) and the AAI notes on seminar project design
+  (9 December: 15 validation, 1 test). Both times the split was written again with the same seed
+  and no other question changed side. The split is now 669 validation and 306 test course
+  questions, 22 validation and 19 test unanswerable questions, and 25 classmate questions (test).
+- **Model.** The four answers named Llama 3.1 8B (`llama-3.1-8b-instant` on Groq). On
+  5 December Groq's free tier no longer offered it, so B0 and B1 both use `openai/gpt-oss-20b`
+  (open weights, Apache 2.0) as released: temperature 0, reasoning effort low, at most 1000
+  tokens. B0 went to Groq directly, B1 through OpenRouter pinned to Groq with no fallback. Every
+  answer in `results/` records the model id the API reported, the provider, the settings and
+  the date.
+- **Grader.** `gemini-3.5-flash-lite`, blind to the run, with the rubric correct, partial,
+  incorrect. On 50 shared validation answers its Cohen's kappa is 0.70 with each of us, and
+  ours with each other is 0.61. The rule from the Week 6 handout (at most 0.1 below ours) holds,
+  so the model grades every answer.
 
-## Can the model grade?
+## 2. Baseline
 
-Both of us graded the same 50 dev answers (25 from each run, drawn at random, run hidden),
-and so did the model grader (`gemini-3.5-flash-lite`). Each of us gave a grade before seeing
-the model's.
+B1, from the four answers: BM25 keyword search over the notes of the question's course, with
+the top 5 passages in the prompt of the model used as released.
 
-| Pair | Agreement | Cohen's kappa |
-|---|---|---|
-| Kemal / Volodymyr | 80% | 0.61 |
-| Model / Kemal | 86% | 0.70 |
-| Model / Volodymyr | 86% | 0.70 |
+The primary metric, from the four answers: the share of questions whose answer is graded
+correct (only "correct" counts). On an unanswerable question, "not covered" or rejecting the
+false premise is correct.
 
-The rule from the Week 6 handout: the model grades the rest only if its kappa with each of
-us is at most 0.1 below ours (here 0.51). It is 0.70, so the model's grades of all 1,412 dev
-answers are used below.
-
-The tags were less consistent than the grades. Kemal put "unsupported citation" on 17 of the
-21 sample answers that cite a passage and on none of the others; Volodymyr and the model used
-it on none. The grading page did not show the cited passages, so nobody could check a
-citation, and the tag measured whether an answer cites, not whether the citation holds. We
-do not report it from this round. The page now shows the sources under each answer.
-
-## Results
-
-| | B0 | B1 |
-|---|---|---|
-| Dev course questions correct (684) | **69.9%** (66.4 to 73.2) | **75.9%** (72.5 to 79.2) |
-| Partial / incorrect | 67 / 139 | 48 / 117 |
-| Unanswerable handled (22) | 4 | 17 |
-| of which "not covered" (17) | 1 | 17 |
-| of which false premise corrected (5) | 3 | 0 |
-| Answers "Not covered" on a question the notes answer | 0 | 82 |
-| Empty answers / cut at 1000 tokens | 3 / 22 | 1 / 12 |
-
-The interval is a 95% bootstrap interval. On the same 684 questions, B1 is right where B0
-was wrong 137 times, and B0 is right where B1 was wrong 96 times.
-
-| Course | n | B0 | B1 |
+| | Questions (validation) | Correct (validation) | 95% interval |
 |---|---|---|---|
-| AAI | 15 | 33% | 93% |
-| ADS2 | 76 | 83% | 78% |
-| CDA | 102 | 65% | 58% |
-| DMS | 86 | 76% | 52% |
-| LUGD | 127 | 65% | 90% |
-| MAI3 | 98 | 89% | 90% |
-| MLPR | 27 | 70% | 89% |
-| MLST | 37 | 70% | 76% |
-| MLUT | 6 | 100% | 83% |
-| RAI | 31 | 52% | 77% |
-| RF | 79 | 54% | 75% |
+| Reference: B0, the same model with no notes (the floor named in the four answers) | 691 | **69.0%** | 65.6 to 72.6 |
+| Baseline: B1, BM25, top 5 passages | 691 | **75.5%** | 72.5 to 78.7 |
 
-B1 helps most where the course has its own terms and examples (AAI, LUGD, RAI, RF) and
-hurts where the questions are general knowledge the model already has (DMS, CDA). Most of
-the loss comes from one behaviour: B1 answers "Not covered in the notes." 82 times on
-questions the notes are supposed to answer, 37 of them in DMS.
+The interval is a 95% bootstrap over the questions (seed 2026) of a single run at
+temperature 0. Split by kind (validation): on the 669 course questions B0 gets 70.7% and B1
+75.5%; on the 22 unanswerable questions B0 handles 4 and B1 17.
 
-## Five errors
+## 3. Our approach
 
-**1. A fluent wrong answer with a citation (dms:matlab-dot-compute, B1).** Asked what
-`a.*b` and `a*b` give for two 1x3 row vectors, B1 gets `a.*b` right and then says `a*b` is
-32, citing passage [4]. The reference says it is an error, because the inner dimensions do
-not match, and passage [4] (the operators section of the MATLAB introduction) says the same:
-`a*b` "needs matching inner dimensions". The answer is confident, well formatted and backed
-by a citation that says the opposite.
+**Not run.** Our approach is an embedding search over the same notes, and a hybrid of BM25
+and the embedding search, with the same passages, model, prompt and split. The missing piece:
+the embedding index over the notes is not built yet. Both rows are for the 4 January report.
 
-**2. A false premise answered with "not covered" (unanswerable:u35, B1).** "Why can
-Dijkstra's algorithm be used on graphs with negative edge weights?" The passages included the
-Bellman-Ford section, which says Dijkstra needs non-negative weights. B1 replied "Not covered
-in the notes." instead of correcting the premise. B0 corrected it. B1 did the same on four of
-the five false-premise questions: the prompt's rule to say "not covered" wins over the rule to
-correct a false premise.
+## 4. Comparison
 
-**3. A false premise accepted (unanswerable:u37, B1).** "Why does cosine similarity treat a
-user whose ratings are the mirror image of yours as very dissimilar?" B1 agrees and explains
-that the cosine is close to -1. The notes give 0.76 for that example: cosine sees the two
-users as fairly similar, and only Pearson gives -1.
+| Row | Method | Correct (validation, 691 questions) |
+|---|---|---|
+| Reference | B0, no notes | 69.0% (65.6 to 72.6) |
+| Baseline | B1, BM25 top 5 | 75.5% (72.5 to 78.7) |
+| Our approach | embedding and hybrid search | not run |
 
-**4. A retrieval miss (dms:matlab-name, B1).** "What does the name MATLAB stand for?" The
-answer, MATrix LABoratory, is in `labs/00-matlab-introduction.md`, but none of the five BM25
-passages came from that section, so B1 said "not covered". B0 answered from what the model
-knows. This is the kind of miss an embedding or hybrid search should reduce.
+The approach did not run, so it does not beat the baseline yet. B1 is 6.5 points above
+B0, but the two intervals still overlap a little (B0's reaches 72.6, B1's starts at 72.5), so we do not count it as a clear win of the notes over no notes.
+On the same 669 course questions B1 is right where B0 was wrong 128 times, and B0 is right
+where B1 was wrong 96 times. Most of B1's losses come from one habit: it answers "Not covered
+in the notes." 82 times on validation questions the notes are meant to answer, 37 of them in
+DMS.
 
-**5. A wrong computation (lugd:t1-shrinkage, B1).** Shrinkage with beta = 10 on three
-neighbours: B1 uses the right factor |I|/(|I|+10) but multiplies it by 0.95 for every
-neighbour instead of each neighbour's own similarity, leaves out the third neighbour and
-gives no order. Its second value is 0.76 where the reference has 0.56.
+## 5. Five errors
 
-## What the numbers do not tell
+All five are validation questions. The approach did not run, so its column is "not run" for
+each.
 
-Some of the 82 "not covered" answers are faithful: the question comes from a lab preparation
-set whose answer is not in the notes (for example `lsim` in DMS lab 2). Grading against the
-reference counts those as wrong, so B1 is slightly underrated. We have not yet separated the
-retrieval misses from the questions the notes do not cover.
+**1. `dms:matlab-dot-compute`.** Baseline: asked what `a.*b` and `a*b` give for two 1x3 row
+vectors, B1 gets `a.*b` right and then says `a*b` is 32, citing passage [4]. The reference
+says it is an error, and passage [4] says the same: `a*b` needs matching inner dimensions.
+Approach: not run. Why it is costly: a fluent wrong answer backed by a citation that looks like
+support. A student has no reason to doubt it.
 
-## Next
+**2. `unanswerable:u35`.** "Why can Dijkstra's algorithm be used on graphs with negative edge
+weights?" Baseline: B1 answers "Not covered in the notes." although its passages include the
+Bellman-Ford section, which says Dijkstra needs non-negative weights. B0 corrected the
+premise. Approach: not run. Why it is costly: the false belief is left standing. B1 does this
+on 4 of the 5 false-premise questions, because the prompt's rule to say "not covered" wins
+over the rule to correct a false premise.
 
-- Run the embedding and the hybrid search with the same model, prompt and split.
-- On the dev unanswerable questions, change the prompt so a false premise is corrected rather
-  than answered with "not covered", and rerun B1 on dev.
-- Mark which dev questions the notes actually answer, so a faithful "not covered" is not
-  counted as wrong.
+**3. `unanswerable:u37`.** "Why does cosine similarity treat a user whose ratings are the
+mirror image of yours as very dissimilar?" Baseline: B1 accepts the premise and explains that
+the cosine is close to -1. The notes give 0.76 for that example: cosine sees the two users as
+fairly similar, and only Pearson gives -1. Approach: not run. Why it is costly: the answer
+confirms a wrong belief with a confident explanation, which is the mistake our metric is for.
+
+**4. `cda:as05`.** "How many passes does A-Priori take, and why is that the thing we count?"
+Baseline: BM25 returned the PCY section, which talks about PCY's pass 1 and pass 2, and not the
+A-Priori section that says one pass per itemset size. B1 answers "two passes" and cites the PCY
+passage. B0, with no notes, answered correctly. Approach: not run. Why it is costly: a
+retrieval miss turned into a fluent wrong answer, and the notes made the answer worse than no
+notes at all.
+
+**5. `lugd:t1-shrinkage`.** Shrinkage with beta = 10 on three neighbours. Baseline: B1 uses
+the right factor |I|/(|I|+10) but multiplies it by 0.95 for every neighbour instead of each
+neighbour's own similarity, leaves out the third neighbour and gives no order. Its second value
+is 0.76 where the reference has 0.56. Approach: not run. Why it is costly: a confident number a
+student would copy into a test answer.
+
+## 6. Open risk
+
+**Still open.** The risk from the four answers: our questions were written from the notes and
+reuse their wording, so keyword search looks better here than it would on real student
+questions.
+
+- **What changed since 30 November:** nothing is measured on it yet, because the 25 classmate
+  questions are test and stay unread. The validation run points the same way: even with
+  matching wording, B1 answered "not covered" 82 times on questions the notes answer, so the
+  search already misses, and students' own wording should make that more common.
+- **Owner:** Kemal Sivro.
+- **Next step and date:** score the classmate set once, on its own, with B1 and the approach,
+  and put its result beside the test result, by Thursday 31 December 2026 for the 4 January
+  report.
+
+## 7. Our feedback
+
+The Week 9 feedback asked for four changes, and all four are done. The four answers now link
+to the course repository, `dsai-applied-ai-26-27/fineTuners`
+(`docs/Week_08_Four_Answers_Sivro_Rodin.docx` and `.pdf`). Every answer records the exact
+model id the API reported, the provider, the settings and the date (`results/B0_no_notes.jsonl`,
+`results/B1_bm25.jsonl`), and notebook 02 prints them. `notebooks/02_baseline_bm25.ipynb` is
+written and scores the validation split only: it never reads the test split or the classmate
+set. From Week 9 on, each of us commits the work we did.
