@@ -3,3 +3,4 @@ pyyaml
 requests
 rank-bm25
 jupyter
+sentence-transformers
