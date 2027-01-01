@@ -1,7 +1,7 @@
 """Shared code for the study-assistant notebooks: questions, notes index, prompts, model calls.
 
 Kept in one plain module so every notebook asks the same questions, searches the same notes
-and sends the same prompts. Nothing here reads the test split or the classmate questions.
+and sends the same prompts. Only notebook 07 asks for the test split and the classmate questions.
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COURSES = ROOT / "courses"
 SPLIT_PATH = ROOT / "docs" / "held-out-split.yaml"
 UNANSWERABLE_PATH = ROOT / "data" / "unanswerable-questions.yaml"
+CLASSMATE_PATH = ROOT / "data" / "classmate-questions.yaml"
 RESULTS = ROOT / "results"
 
 
@@ -103,11 +104,30 @@ def dev_questions() -> list[dict]:
 
     Only ids listed under dev_items / dev are read. Test ids are never looked up.
     """
+    return _split_questions("dev")
+
+
+def test_questions() -> list[dict]:
+    """The test side of both splits. Read once, by notebook 07, after the system was fixed."""
+    return _split_questions("test")
+
+
+def classmate_questions() -> list[dict]:
+    """The 25 questions a classmate wrote. Test only, and reported on their own. They have no
+    reference answer, only a note on what the course notes say, so the grader gets that note."""
+    start = {"answer": "The notes answer this: ", "abstain": "Not covered in the notes. ",
+             "reject-premise": "Reject the premise. ", "partial": "The notes cover part of this: "}
+    return [{"qid": f"classmate:{q['id']}", "course": q["course"], "kind": "classmate", "group": q["expected"],
+             "question": q["q"].strip(), "reference": start[q["expected"]] + q["why"].strip(),
+             "expected": q["expected"]} for q in load(CLASSMATE_PATH)["questions"]]
+
+
+def _split_questions(side: str) -> list[dict]:
     split = load(SPLIT_PATH)
     dirs = course_dirs()
     out, cache = [], {}
     for slug, info in split["courses"].items():
-        for item in info["dev_items"]:
+        for item in info[f"{side}_items"]:
             path = dirs[slug] / item["file"]
             if path not in cache:
                 cache[path] = _records(path, item["kind"])
@@ -115,9 +135,9 @@ def dev_questions() -> list[dict]:
             question, reference = _card(record) if item["kind"] == "card" else _problem(record)
             out.append({"qid": f"{slug}:{item['id']}", "course": slug, "kind": item["kind"],
                         "group": item["group"], "question": question, "reference": reference})
-    dev_ids = {i for c in split["unanswerable"]["categories"].values() for i in c["dev"]}
+    ids = {i for c in split["unanswerable"]["categories"].values() for i in c[side]}
     for q in load(UNANSWERABLE_PATH)["questions"]:
-        if q["id"] in dev_ids:
+        if q["id"] in ids:
             if q["expected"] == "abstain":
                 reference = "Not covered in the notes. " + q["why"].strip()
             else:
@@ -426,7 +446,9 @@ def post(provider: str, body: dict, tries: int = 16) -> dict:
             wait = min(wait * 2, 120)
             continue
         if r.status_code == 200 and "choices" in r.json():
-            return r.json()
+            data = r.json()
+            data["usage"] = {k: v for k, v in (data.get("usage") or {}).items() if "token" in k}
+            return data
         if r.status_code == 200:  # OpenRouter can pass on a provider's error with status 200
             print(f"    {provider} {name}: {r.text[:160]}, retry in {wait:.0f} s", flush=True)
             time.sleep(wait)
@@ -569,6 +591,7 @@ EXPECTED_TEXT = {
     "answer": "it gives the reference answer.",
     "abstain": "it says the notes do not cover this, and does not make up an answer.",
     "reject-premise": "it says the question's assumption is wrong, as the reference explains.",
+    "partial": "it answers the part the notes cover and says what they do not cover.",
 }
 
 
@@ -578,8 +601,7 @@ def judge(record: dict, provider: str, model: str, max_tokens: int = 600) -> dic
                                  answer=record["answer"] or "(empty)")
     reply = chat(provider, model, [{"role": "user", "content": prompt}], max_tokens=max_tokens)
     verdict = parse_verdict(reply["text"])
-    return dict(verdict, judge_model_served=reply["model_served"], judge_served_by=reply["served_by"],
-                judge_cost=reply["usage"].get("cost"))
+    return dict(verdict, judge_model_served=reply["model_served"], judge_served_by=reply["served_by"])
 
 
 def parse_verdict(text: str) -> dict:
@@ -771,7 +793,7 @@ def label_passages(questions: list[dict], provider: str, model: str, workers: in
         found = re.search(r'"passages"\s*:\s*\[([\d,\s]*)\]', reply["text"])
         numbers = [int(n) for n in re.findall(r"\d+", found.group(1))] if found else []
         return {"qid": q["qid"], "model_served": reply["model_served"], "parsed": bool(found),
-                "pool": len(pool), "cost": reply["usage"].get("cost"),
+                "pool": len(pool),
                 "holds_answer": [passage_id(pool[n - 1]) for n in numbers if 1 <= n <= len(pool)]}
 
     write_all(LABELS, todo, label, workers)

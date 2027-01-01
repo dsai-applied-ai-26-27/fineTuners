@@ -183,7 +183,7 @@ def ask(question: dict, index, provider: str, model: str, tools: bool = True) ->
     msgs = [{"role": "system", "content": system.format(course=vq.course_title(question["course"]), notes=notes)},
             {"role": "user", "content": question["question"]}]
     settings = vq.ROUTE_SETTINGS.get((provider, model), {})
-    calls, usage, replies = [], {"prompt_tokens": 0, "completion_tokens": 0, "cost": 0.0}, 0
+    calls, usage, replies = [], {"prompt_tokens": 0, "completion_tokens": 0}, 0
     while True:
         last = len({c["step"] for c in calls}) >= MAX_STEPS
         body = {"model": model, "messages": msgs, "temperature": 0, "max_tokens": 1500, **settings}

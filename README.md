@@ -30,11 +30,12 @@ Fine-tuning is tried only if prompting cannot fix notation, answer format or cit
 | [notebooks/03_grade_and_compare.ipynb](notebooks/03_grade_and_compare.ipynb) | Grading (both of us by hand on 50 answers, a model from another family on all of them, blind to the run) and the comparison. |
 | [notebooks/04_agreement_and_comparison.ipynb](notebooks/04_agreement_and_comparison.ipynb) | Agreement of the three graders on the 50 sample answers (grades and tags), and B0 against B1 on the dev questions. |
 | [notebooks/05_better_search.ipynb](notebooks/05_better_search.ipynb) | B2 and B3 against B0 and B1: how often each search finds the answer, and how often the model then gets it right. |
-| [notebooks/06_agent.ipynb](notebooks/06_agent.ipynb) | The agent: what the prompt and the tools each add, four models on quality, tool calls, speed and cost, and a second model that checks the grader. |
+| [notebooks/06_agent.ipynb](notebooks/06_agent.ipynb) | The agent: what the prompt and the tools each add, four models on quality, tool calls and speed, and a second model that checks the grader. |
+| [notebooks/07_test.ipynb](notebooks/07_test.ipynb) | The test set and the classmate questions, scored once with the final system (A4) and four systems to compare it with. |
 | `notebooks/agent.py` | The agent: its prompt, its three tools and the loop that runs them. |
 | `notebooks/vault_qa.py` | Code the notebooks share: questions, notes index, prompts, model calls, grading. |
 | `notebooks/make_grading_page.py`, `notebooks/make_sample_sources.py` | Build the hand-grading page and the passages each sample answer cites. |
-| `results/` | Every answer on the dev questions (`<run>.jsonl`, with the model id, provider, settings, date, passages and tool calls) and the model grader's grade of each (`<run>.grades.jsonl`). `passage_labels.jsonl`: which passages hold the answer to each question, marked by a model. `second_grader.jsonl`: the grades of the second grader. |
+| `results/` | Every answer on the dev questions (`<run>.jsonl`; `test_<run>.jsonl` and `classmate_<run>.jsonl` for the other two sets; with the model id, provider, settings, date, passages and tool calls) and the model grader's grade of each (`<run>.grades.jsonl`). `passage_labels.jsonl`: which passages hold the answer to each question, marked by a model. `second_grader.jsonl`: the grades of the second grader. |
 | `grades/` | The blind sample of 50 answers: `grade.html` (the grading page), `sample50.csv` (the answers, run hidden), `kemal.csv` and `volodymyr.csv` (our grades), `sample50_key.csv` (which run each answer came from), `sample50_gemini.jsonl` (the model grader's grades) and `sample50_sources.jsonl` (the passages behind each answer). |
 | [docs/held-out-split.yaml](docs/held-out-split.yaml) | The split, seed 2026: 669 dev and 306 test questions by topic, and the 41 unanswerable questions by category (22 dev, 19 test). |
 | [data/unanswerable-questions.yaml](data/unanswerable-questions.yaml) | 41 questions the notes do not answer, or answer the other way. |
@@ -70,4 +71,5 @@ search downloads `bge-small-en-v1.5` (about 130 MB) and keeps its vectors in `.c
 
 Then run the notebooks in order from `notebooks/`. Notebook 02 and the grading in 03 stop
 on a provider's daily limit; run the cell again later and it continues where it stopped.
-The test split and the classmate questions are not read until the final evaluation.
+Only notebook 07 reads the test split and the classmate questions. They were scored once, on
+29 December 2026, after the final system was fixed.
